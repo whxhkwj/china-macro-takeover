@@ -1,0 +1,9 @@
+config,gA_star,shift_pct
+baseline,0.1444,0.0
+crowd_0.15,0.1426,-1.25
+crowd_0.30,0.141,-2.33
+stigma_0.5,0.144,-0.28
+stigma_1.0,0.1436,-0.55
+stigma_2.0,0.1429,-1.05
+crowd0.15_stigma1,0.1419,-1.72
+crowd0.30_stigma2,0.1399,-3.12

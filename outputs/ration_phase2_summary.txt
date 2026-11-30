@@ -1,0 +1,46 @@
+====================================================================================================
+C1：配给覆盖率路径（approp=.50，每 10 期）
+----------------------------------------------------------------------------------------------------
+  gA=0.05  floor_cross=t1  cov_actual_min=2.652  feasible=True
+  gA=0.10  floor_cross=t1  cov_actual_min=2.591  feasible=True
+  gA=0.14  floor_cross=t1  cov_actual_min=2.462  feasible=True
+
+====================================================================================================
+C2：配给可行所需的最小可征用比例 approp*（bisection）
+----------------------------------------------------------------------------------------------------
+  gA=0.01  approp* = 0.1848
+  gA=0.05  approp* = 0.1885
+  gA=0.10  approp* = 0.1930
+  gA=0.12  approp* = 0.1977
+  gA=0.14  approp* = 0.2031
+  -- gA=.10 完整 approp 扫描 --
+     approp=0.10 cov_actual_min=0.518 feasible=False
+     approp=0.20 cov_actual_min=1.037 feasible=True
+     approp=0.30 cov_actual_min=1.555 feasible=True
+     approp=0.40 cov_actual_min=2.073 feasible=True
+     approp=0.50 cov_actual_min=2.591 feasible=True
+     approp=0.70 cov_actual_min=3.628 feasible=True
+
+====================================================================================================
+C3：配给通道构成与就业依赖（gA=.10，每 10 期）
+----------------------------------------------------------------------------------------------------
+  t= 1 work=0.109 transfer=0.000 paid=0.109 work_share=1.000
+  t=11 work=0.268 transfer=0.000 paid=0.268 work_share=1.000
+  t=21 work=0.391 transfer=0.000 paid=0.391 work_share=1.000
+  t=31 work=0.590 transfer=0.000 paid=0.590 work_share=1.000
+  t=41 work=0.844 transfer=0.000 paid=0.844 work_share=1.000
+  t=51 work=0.844 transfer=0.000 paid=0.844 work_share=1.000
+  t=61 work=0.844 transfer=0.000 paid=0.844 work_share=1.000
+  t=71 work=0.844 transfer=0.000 paid=0.844 work_share=1.000
+
+====================================================================================================
+C4：配给发放占 AGI 总产出的比例（真实资源负担，gA=.10）
+----------------------------------------------------------------------------------------------------
+  t= 1 ration/GDP=0.098
+  t=11 ration/GDP=0.182
+  t=21 ration/GDP=0.191
+  t=31 ration/GDP=0.190
+  t=41 ration/GDP=0.156
+  t=51 ration/GDP=0.073
+  t=61 ration/GDP=0.027
+  t=71 ration/GDP=0.009

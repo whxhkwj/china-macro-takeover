@@ -1,0 +1,8 @@
+param,value,chi_end
+chi_zom,0.0,0.1001
+chi_zom,0.04,0.2971
+chi_zom,0.08,0.4942
+chi_zom,0.15,0.6
+chi_learn,0.05,0.6
+chi_learn,0.1,0.4942
+chi_learn,0.2,0.3

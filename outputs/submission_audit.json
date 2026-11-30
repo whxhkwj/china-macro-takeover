@@ -1,0 +1,722 @@
+{
+  "paper": "../p2_paper",
+  "checks": 116,
+  "failures": [],
+  "abstract_words_approx": 336,
+  "title": "Public Takeover under Permanent Displacement: A Two-Channel Model of State Employment, Workfare, and Fiscal Capacity",
+  "results": [
+    {
+      "name": "title_scope",
+      "pass": true,
+      "observed": "Public Takeover under Permanent Displacement: A Two-Channel Model of State Employment, Workfare, and Fiscal Capacity",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "jel_codes",
+      "pass": true,
+      "observed": "E24 \\sep E31 \\sep E62 \\sep J64 \\sep O33 \\sep P21",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "keywords",
+      "pass": true,
+      "observed": "Artificial general intelligence \\sep Public employment \\sep State-owned enterprises \\sep Soft budget constraint \\sep Fiscal capacity \\sep Labor displacement",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "abstract_length_recorded",
+      "pass": true,
+      "observed": 336,
+      "expected": "journal-specific limit must be checked separately"
+    },
+    {
+      "name": "critical_workfare_exact",
+      "pass": true,
+      "observed": 0.09645069122314454,
+      "expected": 0.0965
+    },
+    {
+      "name": "critical_china_exact",
+      "pass": true,
+      "observed": 0.14423122406005864,
+      "expected": 0.1442
+    },
+    {
+      "name": "critical_gain_49pct",
+      "pass": true,
+      "observed": 49.430051813471486,
+      "expected": "about 49"
+    },
+    {
+      "name": "critical_table_No policy",
+      "pass": true,
+      "observed": "No policy & $\\leq 0.005$ & $\\leq 0.05$ \\\\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "critical_table_Pure transfers",
+      "pass": true,
+      "observed": "Pure transfers & $\\leq 0.005$ & $\\leq 0.05$ \\\\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "critical_table_Single-channel workfare",
+      "pass": true,
+      "observed": "Single-channel workfare & $0.0965$ & $1.00$ \\\\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "critical_table_Two-channel regime",
+      "pass": true,
+      "observed": "Two-channel regime & $0.1442$ & $1.49$ \\\\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "grid_minC_source_0.01",
+      "pass": true,
+      "observed": 0.5203,
+      "expected": 0.520275090454778
+    },
+    {
+      "name": "grid_table_row_0.01",
+      "pass": true,
+      "observed": "$0.01$ & $0.520$ & smooth & $0.120$ & $0.698$ & $0.0294$ & $0.4746$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "grid_minC_source_0.05",
+      "pass": true,
+      "observed": 0.4635,
+      "expected": 0.4634768336255669
+    },
+    {
+      "name": "grid_table_row_0.05",
+      "pass": true,
+      "observed": "$0.05$ & $0.463$ & smooth & $0.120$ & $0.880$ & $0.0294$ & $0.6335$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "grid_minC_source_0.08",
+      "pass": true,
+      "observed": 0.4354,
+      "expected": 0.4354275650216505
+    },
+    {
+      "name": "grid_table_row_0.08",
+      "pass": true,
+      "observed": "$0.08$ & $0.435$ & smooth & $0.120$ & $0.880$ & $0.0294$ & $0.6876$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "grid_minC_source_0.10",
+      "pass": true,
+      "observed": 0.4207,
+      "expected": 0.42067492945174845
+    },
+    {
+      "name": "grid_table_row_0.10",
+      "pass": true,
+      "observed": "$0.10$ & $0.421$ & smooth & $0.120$ & $0.880$ & $0.0294$ & $0.7049$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "grid_minC_source_0.12",
+      "pass": true,
+      "observed": 0.4098,
+      "expected": 0.40978409644828084
+    },
+    {
+      "name": "grid_table_row_0.12",
+      "pass": true,
+      "observed": "$0.12$ & $0.410$ & smooth & $0.120$ & $0.880$ & $0.0294$ & $0.7153$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "grid_table_row_0.14",
+      "pass": true,
+      "observed": "$0.14$ & $0.401$ & smooth & $0.120$ & $0.880$ & $0.0294$ & $0.7219$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "grid_minC_source_0.15",
+      "pass": true,
+      "observed": 0.3971,
+      "expected": 0.3971230802756038
+    },
+    {
+      "name": "grid_table_row_0.15",
+      "pass": true,
+      "observed": "$0.15$ & $0.397$ & crash & $0.120$ & $0.880$ & $0.0294$ & $0.7244$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "grid_minC_source_0.20",
+      "pass": true,
+      "observed": 0.3902,
+      "expected": 0.39016444491830543
+    },
+    {
+      "name": "grid_table_row_0.20",
+      "pass": true,
+      "observed": "$0.20$ & $0.390$ & crash & $0.120$ & $0.880$ & $0.0294$ & $0.7320$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "grid_smooth_through_014",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "grid_crashes_path_015_020",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "scap_row_0.142",
+      "pass": true,
+      "observed": "$0.142$ & $0.0505$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "scap_row_0.144",
+      "pass": true,
+      "observed": "$0.144$ & $0.1119$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "scap_row_0.145",
+      "pass": true,
+      "observed": "$0.145$ & $0.1464$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "scap_zero_rows",
+      "pass": true,
+      "observed": "$0.120,\\ 0.130,\\ 0.140$ & $0.0000$ \\\\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "scap_infeasible_rows",
+      "pass": true,
+      "observed": "$0.148,\\ 0.150$ & infeasible ($>0.50$) \\\\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "chi_row_0.00",
+      "pass": true,
+      "observed": "$0.00$ & $0.1452$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "chi_row_0.15",
+      "pass": true,
+      "observed": "$0.15$ & $0.1452$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "chi_row_0.30",
+      "pass": true,
+      "observed": "$0.30$ & $0.1442$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "chi_row_0.50",
+      "pass": true,
+      "observed": "$0.50$ & $0.1428$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "pure_container_row",
+      "pass": true,
+      "observed": "pure container & $0.1402$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "pure_container_value",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "chi_range_below_0_35pp",
+      "pass": true,
+      "observed": 0.0023999999999999855,
+      "expected": "<0.0035"
+    },
+    {
+      "name": "sweep_sCap_0.00",
+      "pass": true,
+      "observed": 0.3857,
+      "expected": 0.3857
+    },
+    {
+      "name": "sweep_sCap_0.45",
+      "pass": true,
+      "observed": 0.5137,
+      "expected": 0.5137
+    },
+    {
+      "name": "sweep_dCap_0.50",
+      "pass": true,
+      "observed": 0.4023,
+      "expected": 0.4023
+    },
+    {
+      "name": "dcap_050_debt_gate",
+      "pass": true,
+      "observed": "crash",
+      "expected": "crash because initial debt exceeds the cap"
+    },
+    {
+      "name": "sensitivity_no_old_flat_claim",
+      "pass": true,
+      "observed": "Minimum consumption is not uniformly flat: raising reservoir capacity from $0$ to $0.45$ increases it from $0.3857$ to $0.5137$.",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "no_old_all_smooth_phrase",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "scenario_table_worst",
+      "pass": true,
+      "observed": "Worst & $0.1423$ & smooth & $0.406$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "scenario_table_anchored",
+      "pass": true,
+      "observed": "Anchored & $0.1442$ & smooth & $0.421$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "scenario_table_best",
+      "pass": true,
+      "observed": "Best & $0.1476$ & smooth & $0.453$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "scenario_worst_best_span_3_7",
+      "pass": true,
+      "observed": 3.7245256500351376,
+      "expected": 3.7
+    },
+    {
+      "name": "worst_advantage_47",
+      "pass": true,
+      "observed": 47.46113989637306,
+      "expected": "about 47"
+    },
+    {
+      "name": "d3_table_baseline",
+      "pass": true,
+      "observed": "Baseline & $0.1444$ & $0.00$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "d3_table_crowd_0.15",
+      "pass": true,
+      "observed": "Crowd-out $0.15$ & $0.1426$ & $-1.25$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "d3_table_crowd_0.30",
+      "pass": true,
+      "observed": "Crowd-out $0.30$ & $0.1410$ & $-2.33$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "d3_table_stigma_0.5",
+      "pass": true,
+      "observed": "Stigma $0.5$ & $0.1440$ & $-0.28$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "d3_table_stigma_1.0",
+      "pass": true,
+      "observed": "Stigma $1.0$ & $0.1436$ & $-0.55$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "d3_table_stigma_2.0",
+      "pass": true,
+      "observed": "Stigma $2.0$ & $0.1429$ & $-1.05$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "d3_table_crowd0.15_stigma1",
+      "pass": true,
+      "observed": "Crowd $0.15$ + stigma $1$ & $0.1419$ & $-1.72$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "d3_table_crowd0.30_stigma2",
+      "pass": true,
+      "observed": "Crowd $0.30$ + stigma $2$ & $0.1399$ & $-3.12$ \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "mc_n400",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "mc_interval",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "mc_mean_sd",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "mc_probabilities",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "d2_all_cross_t7",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "d2_anchor_zombie_15_19",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "dynamic_anchor_threshold_01453",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "constrained_unemployment_045_048",
+      "pass": true,
+      "observed": [
+        0.4503,
+        0.4799
+      ],
+      "expected": [
+        0.45,
+        0.48
+      ]
+    },
+    {
+      "name": "e1_table_baseline",
+      "pass": true,
+      "observed": "Baseline taxable capital income & 0 & 0 & 0.14423 & 0.42067 & smooth \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "e1_table_erosion",
+      "pass": true,
+      "observed": "Uncorrected capture erosion & 0.50 & 0 & 0.07097 & 0.26820 & crash: consumption \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "e1_table_partial_replacement",
+      "pass": true,
+      "observed": "Partial replacement & 0.50 & 0.50 & 0.14394 & 0.35420 & smooth \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "e1_table_full_replacement",
+      "pass": true,
+      "observed": "Full replacement & 0.50 & 1 & 0.14423 & 0.42067 & smooth \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "e1_consumption_crash_t22",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "e1_full_tax_identity",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "e1_explicit_t22",
+      "pass": true,
+      "observed": "crosses the consumption floor in period 22",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "e2_table_baseline",
+      "pass": true,
+      "observed": "Baseline & 0 & 0 & 0.14440 & 1.000 & 0.42663 \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "e2_table_symmetric_in_015",
+      "pass": true,
+      "observed": "Symmetric crowding in & -0.15 & -0.15 & 0.14646 & 1.150 & 0.42937 \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "e2_table_symmetric_in_030",
+      "pass": true,
+      "observed": "Strong symmetric crowding in & -0.30 & -0.30 & 0.14882 & 1.300 & 0.43189 \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "e2_table_symmetric_out_015",
+      "pass": true,
+      "observed": "Symmetric crowding out & 0.15 & 0.15 & 0.14260 & 0.850 & 0.42438 \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "e2_table_symmetric_out_030",
+      "pass": true,
+      "observed": "Strong symmetric crowding out & 0.30 & 0.30 & 0.14103 & 0.700 & 0.42254 \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "e2_table_state_in_015",
+      "pass": true,
+      "observed": "State-channel crowding in only & -0.15 & 0 & 0.14531 & 1.018 & 0.42755 \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "e2_table_workfare_in_015",
+      "pass": true,
+      "observed": "Workfare-channel crowding in only & 0 & -0.15 & 0.14549 & 1.132 & 0.42833 \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "e2_table_state_out_workfare_in",
+      "pass": true,
+      "observed": "State out, workfare in & 0.15 & -0.15 & 0.14458 & 1.114 & 0.42736 \\",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "e2_terminal_composition",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "e2_common_split_identity",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "e2_full_range",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "no_legacy_notation_L_{D,t}",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "no_legacy_notation_E_{S,t}",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "no_legacy_notation_E_{W,t}",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "consumption_equation_notation",
+      "pass": true,
+      "observed": "Y_t^{d}&=w_tL_t^D+w^SE_t^S+w^WE_t^W",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "tax_equation_notation",
+      "pass": true,
+      "observed": "R_t=\\tau\\max\\{Y_t-w_{t-1}L_t^D,0\\}q_t",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "net_employment_notation",
+      "pass": true,
+      "observed": "E_t^{net}=E_t^S+E_t^W-\\rho_S E_t^S-\\rho_W E_t^W",
+      "expected": "present verbatim modulo whitespace"
+    },
+    {
+      "name": "labels_unique",
+      "pass": true,
+      "observed": 52,
+      "expected": 52
+    },
+    {
+      "name": "all_refs_resolve_statically",
+      "pass": true,
+      "observed": [],
+      "expected": []
+    },
+    {
+      "name": "all_citations_in_bib",
+      "pass": true,
+      "observed": [],
+      "expected": []
+    },
+    {
+      "name": "bib_entry_count_98",
+      "pass": true,
+      "observed": 98,
+      "expected": 98
+    },
+    {
+      "name": "ten_included_png_figures",
+      "pass": true,
+      "observed": [
+        "fig1_bifurcation.png",
+        "fig2_china_paths.png",
+        "fig4_state_production.png",
+        "fig3_sensitivity.png",
+        "figures/fig5_endogenous_mechanisms.png",
+        "figures/figd1_chi_path.png",
+        "figures/figd2_coverage.png",
+        "figures/figd2_phase.png",
+        "figures/figd3_phase.png",
+        "figures/figd3_4_montecarlo.png"
+      ],
+      "expected": 10
+    },
+    {
+      "name": "figure_exists_fig1_bifurcation.png",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "figure_matches_output_fig1_bifurcation.png",
+      "pass": true,
+      "observed": "9147ebec98b6b7bc721c6e04dfdcaac67354e93461cacf9470896316d8b00e4e",
+      "expected": "9147ebec98b6b7bc721c6e04dfdcaac67354e93461cacf9470896316d8b00e4e"
+    },
+    {
+      "name": "figure_exists_fig2_china_paths.png",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "figure_matches_output_fig2_china_paths.png",
+      "pass": true,
+      "observed": "2e50bfc9a16afdd9dfcd5b6d00b8da61068842e22639ff0ffc0c2bd4ef15453d",
+      "expected": "2e50bfc9a16afdd9dfcd5b6d00b8da61068842e22639ff0ffc0c2bd4ef15453d"
+    },
+    {
+      "name": "figure_exists_fig4_state_production.png",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "figure_matches_output_fig4_state_production.png",
+      "pass": true,
+      "observed": "282fce80fe2c9af0c18d4d76e7c86b49dd876a69f1b38b1e0b05cdba06745383",
+      "expected": "282fce80fe2c9af0c18d4d76e7c86b49dd876a69f1b38b1e0b05cdba06745383"
+    },
+    {
+      "name": "figure_exists_fig3_sensitivity.png",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "figure_matches_output_fig3_sensitivity.png",
+      "pass": true,
+      "observed": "53d818a6094d48a98addb55672e35c5352ca3116865a90ef5677a3da3824c328",
+      "expected": "53d818a6094d48a98addb55672e35c5352ca3116865a90ef5677a3da3824c328"
+    },
+    {
+      "name": "figure_exists_fig5_endogenous_mechanisms.png",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "figure_matches_output_fig5_endogenous_mechanisms.png",
+      "pass": true,
+      "observed": "29085741a6ca2cf48e43f57ddb24ef12378eb1323452a01bffdfc128c3a71bdd",
+      "expected": "29085741a6ca2cf48e43f57ddb24ef12378eb1323452a01bffdfc128c3a71bdd"
+    },
+    {
+      "name": "figure_exists_figd1_chi_path.png",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "figure_matches_output_figd1_chi_path.png",
+      "pass": true,
+      "observed": "8d17e96fd813891011de510bc89f0d8e4b37ca7175043be68eb240b62888daf1",
+      "expected": "8d17e96fd813891011de510bc89f0d8e4b37ca7175043be68eb240b62888daf1"
+    },
+    {
+      "name": "figure_exists_figd2_coverage.png",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "figure_matches_output_figd2_coverage.png",
+      "pass": true,
+      "observed": "5f1e28b13287f990b8ef6c684706f16aa7affabe17fa7b94cee41b95d60be6b3",
+      "expected": "5f1e28b13287f990b8ef6c684706f16aa7affabe17fa7b94cee41b95d60be6b3"
+    },
+    {
+      "name": "figure_exists_figd2_phase.png",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "figure_matches_output_figd2_phase.png",
+      "pass": true,
+      "observed": "5096a0b238df7a6741b9819c7953b6fc454fb208807c81fad91cff3b657ef3a2",
+      "expected": "5096a0b238df7a6741b9819c7953b6fc454fb208807c81fad91cff3b657ef3a2"
+    },
+    {
+      "name": "figure_exists_figd3_phase.png",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "figure_matches_output_figd3_phase.png",
+      "pass": true,
+      "observed": "af7d12b9a0c2cf619f6e19c297d0d07b40662b8b3b5cc4e50c63ae7bd2c78536",
+      "expected": "af7d12b9a0c2cf619f6e19c297d0d07b40662b8b3b5cc4e50c63ae7bd2c78536"
+    },
+    {
+      "name": "figure_exists_figd3_4_montecarlo.png",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "figure_matches_output_figd3_4_montecarlo.png",
+      "pass": true,
+      "observed": "9c12292bb25a0bab802b379f07327b40ff2f653b263817890a136a82b4c75e32",
+      "expected": "9c12292bb25a0bab802b379f07327b40ff2f653b263817890a136a82b4c75e32"
+    }
+  ]
+}

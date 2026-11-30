@@ -1,0 +1,45 @@
+========================================================================================
+实验 1：四制度临界自动化速度 gA*（tau=.15，bisection，成功判据 minC>=.30 smooth）
+----------------------------------------------------------------------------------------
+  none      gA* = 0.0050
+  transfer  gA* = 0.0050
+  workfare  gA* = 0.0965
+  china     gA* = 0.1442
+
+========================================================================================
+实验 2：gA 网格上的 minC 对照（同 tau=.15）
+----------------------------------------------------------------------------------------
+  gA              none      transfer      workfare         china
+  0.01      0.000 cras    0.257 cras    0.415 smoo    0.520 smoo
+  0.05      0.000 cras    0.200 cras    0.355 smoo    0.463 smoo
+  0.08      0.000 cras    0.161 cras    0.317 smoo    0.435 smoo
+  0.10      0.000 cras    0.146 cras    0.297 cras    0.421 smoo
+  0.12      0.000 cras    0.133 cras    0.280 cras    0.410 smoo
+  0.15      0.000 cras    0.123 cras    0.265 cras    0.397 cras
+  0.20      0.000 cras    0.112 cras    0.258 cras    0.390 cras
+
+========================================================================================
+实验 3：中国制度参数单因素扫描（gA=.10，看 minC / outcome / debtR / Hdebt）
+----------------------------------------------------------------------------------------
+  -- sCap --
+    sCap=0.00  minC=0.386 smooth   debtR=0.015 Hdebt=0.000 ES=0.000 EW=1.000
+    sCap=0.15  minC=0.429 smooth   debtR=0.014 Hdebt=0.870 ES=0.150 EW=0.850
+    sCap=0.30  minC=0.472 smooth   debtR=0.014 Hdebt=1.648 ES=0.300 EW=0.700
+    sCap=0.45  minC=0.514 smooth   debtR=0.013 Hdebt=2.367 ES=0.450 EW=0.550
+  -- softRatio --
+    softRatio=0.00  minC=0.421 smooth   debtR=0.015 Hdebt=0.000 ES=0.120 EW=0.880
+    softRatio=0.25  minC=0.421 smooth   debtR=0.015 Hdebt=0.364 ES=0.120 EW=0.880
+    softRatio=0.50  minC=0.421 smooth   debtR=0.015 Hdebt=0.705 ES=0.120 EW=0.880
+    softRatio=0.75  minC=0.421 smooth   debtR=0.015 Hdebt=0.959 ES=0.120 EW=0.880
+  -- hCap --
+    hCap=0.15  minC=0.421 smooth   debtR=0.015 Hdebt=0.736 ES=0.120 EW=0.880
+    hCap=0.30  minC=0.427 smooth   debtR=0.015 Hdebt=0.744 ES=0.120 EW=0.880
+    hCap=0.45  minC=0.427 smooth   debtR=0.015 Hdebt=0.744 ES=0.120 EW=0.880
+  -- landDecay --
+    landDecay=0.00  minC=0.437 smooth   debtR=0.014 Hdebt=0.705 ES=0.120 EW=0.880
+    landDecay=0.03  minC=0.421 smooth   debtR=0.015 Hdebt=0.705 ES=0.120 EW=0.880
+    landDecay=0.06  minC=0.411 smooth   debtR=0.015 Hdebt=0.705 ES=0.120 EW=0.880
+  -- dCap --
+    dCap=0.50  minC=0.402 crash    debtR=0.010 Hdebt=0.705 ES=0.120 EW=0.880
+    dCap=0.73  minC=0.421 smooth   debtR=0.015 Hdebt=0.705 ES=0.120 EW=0.880
+    dCap=1.00  minC=0.443 smooth   debtR=0.019 Hdebt=0.705 ES=0.120 EW=0.880

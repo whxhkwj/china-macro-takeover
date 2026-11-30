@@ -1,0 +1,4 @@
+scenario,netEP_end,crowd_end,wfspell_peak,netEP_cum
+crowd0,1.0,0.0,0.88,59.7
+crowd015,0.85,0.15,0.88,50.75
+crowd030,0.7,0.3,0.88,41.8

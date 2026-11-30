@@ -1,0 +1,28 @@
+{
+  "critical_approp_curve": [
+    [
+      0.01,
+      0.1848
+    ],
+    [
+      0.05,
+      0.1885
+    ],
+    [
+      0.1,
+      0.193
+    ],
+    [
+      0.12,
+      0.1977
+    ],
+    [
+      0.14,
+      0.2031
+    ]
+  ],
+  "default_approp": 0.5,
+  "default_phase2_feasible": true,
+  "ration_burden_late": 0.009,
+  "interpretation": "AGI output abundant; binding constraint is appropriation capacity, not physical scarcity"
+}

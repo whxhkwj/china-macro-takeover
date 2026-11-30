@@ -1,0 +1,4 @@
+scenario,config,critical_gA,gA.10_outcome,gA.10_minC
+worst,"{""sCap"": 0.07, ""land0"": 0.036, ""hCap"": 0.0, ""softRatio"": 0.0}",0.1423,smooth,0.4059
+anchored,"{""sCap"": 0.12, ""land0"": 0.036, ""hCap"": 0.05, ""softRatio"": 0.5, ""dCap"": 0.73}",0.1442,smooth,0.4207
+best,"{""sCap"": 0.15, ""land0"": 0.076, ""hCap"": 0.1, ""softRatio"": 0.5}",0.1476,smooth,0.453

@@ -1,0 +1,7 @@
+gA,endog_outcome,endog_minC,chi_end,fixed_outcome,fixed_minC
+0.01,smooth,0.527,0.3778,smooth,0.5203
+0.05,smooth,0.4696,0.4708,smooth,0.4635
+0.1,smooth,0.4263,0.4942,smooth,0.4207
+0.12,smooth,0.4153,0.4963,smooth,0.4098
+0.14,smooth,0.4067,0.4974,smooth,0.4015
+0.145,crash,0.4046,0.4976,crash,0.3993

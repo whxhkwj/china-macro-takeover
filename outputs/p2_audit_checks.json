@@ -1,0 +1,470 @@
+{
+  "checks": 61,
+  "failures": [],
+  "results": [
+    {
+      "name": "critical_none",
+      "pass": true,
+      "observed": 0.005001869201660156,
+      "expected": 0.005
+    },
+    {
+      "name": "critical_transfer",
+      "pass": true,
+      "observed": 0.005001869201660156,
+      "expected": 0.005
+    },
+    {
+      "name": "critical_workfare",
+      "pass": true,
+      "observed": 0.09645069122314454,
+      "expected": 0.0965
+    },
+    {
+      "name": "critical_china",
+      "pass": true,
+      "observed": 0.14423122406005864,
+      "expected": 0.1442
+    },
+    {
+      "name": "engine_parity",
+      "pass": true,
+      "observed": "max|diff|<1e-8",
+      "expected": "PASS"
+    },
+    {
+      "name": "baseline_minC",
+      "pass": true,
+      "observed": 0.420675,
+      "expected": 0.4207
+    },
+    {
+      "name": "baseline_YS_end",
+      "pass": true,
+      "observed": 0.029399999999999996,
+      "expected": 0.0294
+    },
+    {
+      "name": "baseline_H_end",
+      "pass": true,
+      "observed": 0.7048900346989445,
+      "expected": 0.7049
+    },
+    {
+      "name": "baseline_eff_peak",
+      "pass": true,
+      "observed": 0.035775637820916355,
+      "expected": 0.0358
+    },
+    {
+      "name": "baseline_eff_end",
+      "pass": true,
+      "observed": 0.012599999999999998,
+      "expected": 0.0126
+    },
+    {
+      "name": "population_partition",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "fiscal_closure",
+      "pass": true,
+      "observed": 1.1102230246251565e-16,
+      "expected": "<1e-8"
+    },
+    {
+      "name": "baseline_debt_ceilings",
+      "pass": true,
+      "observed": [
+        0.7300000000000001,
+        0.04603015872560699
+      ],
+      "expected": [
+        0.73,
+        0.05
+      ]
+    },
+    {
+      "name": "loss_to_bill_peak",
+      "pass": true,
+      "observed": 0.6937500000000001,
+      "expected": 0.6938
+    },
+    {
+      "name": "soft_debt_to_gdp_peak",
+      "pass": true,
+      "observed": 0.04603015872560699,
+      "expected": 0.046
+    },
+    {
+      "name": "boundary_path_gate",
+      "pass": true,
+      "observed": "path",
+      "expected": "path"
+    },
+    {
+      "name": "boundary_minC",
+      "pass": true,
+      "observed": 0.39925288503704687,
+      "expected": "about 0.399"
+    },
+    {
+      "name": "boundary_stress",
+      "pass": true,
+      "observed": 0.30972316601943406,
+      "expected": "about 0.310"
+    },
+    {
+      "name": "scenario_worst",
+      "pass": true,
+      "observed": [
+        "0.1423",
+        "0.4059"
+      ],
+      "expected": [
+        0.1423,
+        0.4059
+      ]
+    },
+    {
+      "name": "scenario_anchored",
+      "pass": true,
+      "observed": [
+        "0.1442",
+        "0.4207"
+      ],
+      "expected": [
+        0.1442,
+        0.4207
+      ]
+    },
+    {
+      "name": "scenario_best",
+      "pass": true,
+      "observed": [
+        "0.1476",
+        "0.453"
+      ],
+      "expected": [
+        0.1476,
+        0.453
+      ]
+    },
+    {
+      "name": "external_validation_all_pass",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "D1_fixed_simple",
+      "pass": true,
+      "observed": 0.1442,
+      "expected": 0.1442
+    },
+    {
+      "name": "D1_endog_simple",
+      "pass": true,
+      "observed": 0.1445,
+      "expected": 0.1445
+    },
+    {
+      "name": "D1_endog_experience",
+      "pass": true,
+      "observed": 0.1444,
+      "expected": 0.1444
+    },
+    {
+      "name": "D1_experience_hard",
+      "pass": true,
+      "observed": 0.1443,
+      "expected": 0.1443
+    },
+    {
+      "name": "D1_experience_anchor",
+      "pass": true,
+      "observed": 0.1453,
+      "expected": 0.1453
+    },
+    {
+      "name": "D2_irreversibility_t7",
+      "pass": true,
+      "observed": [
+        "7",
+        "7",
+        "7"
+      ],
+      "expected": [
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "name": "D2_anchor_terminal_coverage",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "D2_anchor_transitional_zombie_periods",
+      "pass": true,
+      "observed": [
+        "19",
+        "17",
+        "15"
+      ],
+      "expected": [
+        19,
+        17,
+        15
+      ]
+    },
+    {
+      "name": "D3_baseline",
+      "pass": true,
+      "observed": 0.1444,
+      "expected": 0.1444
+    },
+    {
+      "name": "D3_crowd_0.15",
+      "pass": true,
+      "observed": 0.1426,
+      "expected": 0.1426
+    },
+    {
+      "name": "D3_crowd_0.30",
+      "pass": true,
+      "observed": 0.141,
+      "expected": 0.141
+    },
+    {
+      "name": "D3_stigma_0.5",
+      "pass": true,
+      "observed": 0.144,
+      "expected": 0.144
+    },
+    {
+      "name": "D3_stigma_1.0",
+      "pass": true,
+      "observed": 0.1436,
+      "expected": 0.1436
+    },
+    {
+      "name": "D3_stigma_2.0",
+      "pass": true,
+      "observed": 0.1429,
+      "expected": 0.1429
+    },
+    {
+      "name": "D3_crowd0.15_stigma1",
+      "pass": true,
+      "observed": 0.1419,
+      "expected": 0.1419
+    },
+    {
+      "name": "D3_crowd0.30_stigma2",
+      "pass": true,
+      "observed": 0.1399,
+      "expected": 0.1399
+    },
+    {
+      "name": "D3_MC_threshold_stats",
+      "pass": true,
+      "observed": {
+        "mean": 0.142,
+        "sd": 0.001,
+        "p05": 0.1403,
+        "p50": 0.142,
+        "p95": 0.1436,
+        "min": 0.1395,
+        "max": 0.1442
+      },
+      "expected": null
+    },
+    {
+      "name": "D3_sample_decay_recorded",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "D3_net_ratio_identity",
+      "pass": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "E1_critical_baseline",
+      "pass": true,
+      "observed": 0.14423122406005864,
+      "expected": 0.14423122406005864
+    },
+    {
+      "name": "E1_critical_erosion",
+      "pass": true,
+      "observed": 0.07096599578857424,
+      "expected": 0.07096599578903526
+    },
+    {
+      "name": "E1_critical_partial_replacement",
+      "pass": true,
+      "observed": 0.14393962860107423,
+      "expected": 0.1439396286006868
+    },
+    {
+      "name": "E1_critical_full_replacement",
+      "pass": true,
+      "observed": 0.14423122406005864,
+      "expected": 0.14423122406005864
+    },
+    {
+      "name": "E1_full_replacement_identity",
+      "pass": true,
+      "observed": 0.0,
+      "expected": 0.0
+    },
+    {
+      "name": "E1_gA010_baseline",
+      "pass": true,
+      "observed": [
+        "smooth",
+        "0.42067492945174845"
+      ],
+      "expected": [
+        "smooth",
+        0.42067492945174845
+      ]
+    },
+    {
+      "name": "E1_gA010_erosion",
+      "pass": true,
+      "observed": [
+        "crash",
+        "0.2682048309021989"
+      ],
+      "expected": [
+        "crash",
+        0.2682048309021989
+      ]
+    },
+    {
+      "name": "E1_gA010_partial_replacement",
+      "pass": true,
+      "observed": [
+        "smooth",
+        "0.3541973178437328"
+      ],
+      "expected": [
+        "smooth",
+        0.3541973178437328
+      ]
+    },
+    {
+      "name": "E1_gA010_full_replacement",
+      "pass": true,
+      "observed": [
+        "smooth",
+        "0.42067492945174845"
+      ],
+      "expected": [
+        "smooth",
+        0.42067492945174845
+      ]
+    },
+    {
+      "name": "E2_critical_thresholds",
+      "pass": true,
+      "observed": {
+        "baseline": 0.14440365791320803,
+        "symmetric_in_015": 0.14646445274353032,
+        "symmetric_in_030": 0.14881684303283693,
+        "symmetric_out_015": 0.14260268211364746,
+        "symmetric_out_030": 0.14103348731994625,
+        "state_out_workfare_in": 0.14457749366760259
+      },
+      "expected": {
+        "baseline": 0.14440365791320803,
+        "symmetric_in_015": 0.14646445274353032,
+        "symmetric_in_030": 0.14881684303283693,
+        "symmetric_out_015": 0.14260268211364746,
+        "symmetric_out_030": 0.14103348731994625,
+        "state_out_workfare_in": 0.14457749366760259
+      }
+    },
+    {
+      "name": "E2_mixed_channel_net_employment",
+      "pass": true,
+      "observed": [
+        1.114,
+        0.4273551375930998
+      ],
+      "expected": [
+        1.114,
+        0.4273551375930998
+      ]
+    },
+    {
+      "name": "E2_common_split_identity",
+      "pass": true,
+      "observed": 0.0,
+      "expected": 0.0
+    },
+    {
+      "name": "hcap_hit_diagnostic_updates_after_debt",
+      "pass": true,
+      "observed": 79,
+      "expected": ">0"
+    },
+    {
+      "name": "anchor_terminal_state",
+      "pass": true,
+      "observed": [
+        1.0000161077588612,
+        false
+      ],
+      "expected": [
+        1.0,
+        false
+      ]
+    },
+    {
+      "name": "debt_ceiling_scan_61_cases",
+      "pass": true,
+      "observed": [],
+      "expected": []
+    },
+    {
+      "name": "repeat_exit_run_deepening_simulations.py",
+      "pass": true,
+      "observed": 0,
+      "expected": 0
+    },
+    {
+      "name": "repeat_exit_run_d3_simulations.py",
+      "pass": true,
+      "observed": 0,
+      "expected": 0
+    },
+    {
+      "name": "repeat_exit_run_fiscal_taxbase_experiments.py",
+      "pass": true,
+      "observed": 0,
+      "expected": 0
+    },
+    {
+      "name": "repeat_exit_run_externality_experiments.py",
+      "pass": true,
+      "observed": 0,
+      "expected": 0
+    },
+    {
+      "name": "deterministic_D1_D2_D3_E1_E2_file_hashes",
+      "pass": true,
+      "observed": [],
+      "expected": []
+    }
+  ]
+}

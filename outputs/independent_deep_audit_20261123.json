@@ -1,0 +1,211 @@
+{
+  "baseline": {
+    "outcome": "smooth",
+    "reached": true,
+    "sL_end": 0.0,
+    "Urem_end": 0.0,
+    "term_thresh": 0.05,
+    "reached_by_market_share_definition": true,
+    "reached_by_residual_definition": true,
+    "state_share_end": 0.00012265136012154827,
+    "state_share_max": 0.07495445136503356,
+    "state_share_peak_t": 1,
+    "eff_loss_peak_t": 1,
+    "debt_ceiling_respected": true,
+    "max_population_error": 1.1102230246251565e-16,
+    "max_unfin_gap": 1.1102230246251565e-16
+  },
+  "smooth_with_debt_breach_counterexamples": [],
+  "forced_debt_ceiling_classification": {
+    "explicit": {
+      "outcome": "crash",
+      "crash_type": "debt",
+      "debt_ceiling_respected": false
+    },
+    "hidden": {
+      "outcome": "smooth",
+      "crash_type": "none",
+      "debt_ceiling_respected": true
+    }
+  },
+  "first_period_financed_headcount": {
+    "dCap": {
+      "EP_t1": [
+        0.13526902293602827,
+        0.13526902293602827,
+        0.13526902293602827,
+        0.13526902293602827,
+        0.13526902293602827,
+        0.13526902293602827,
+        0.13526902293602827,
+        0.13526902293602827,
+        0.13526902293602827,
+        0.13526902293602827
+      ],
+      "min_step_change": 0.0
+    },
+    "hCap": {
+      "EP_t1": [
+        0.13526902293602827,
+        0.13526902293602827,
+        0.13526902293602827,
+        0.13526902293602827,
+        0.13526902293602827,
+        0.13526902293602827,
+        0.13526902293602827,
+        0.13526902293602827,
+        0.13526902293602827,
+        0.13526902293602827,
+        0.13526902293602827
+      ],
+      "min_step_change": 0.0
+    }
+  },
+  "financed_headcount_monotonicity_declared_ranges": {
+    "cases": 8,
+    "failures": [
+      {
+        "ceiling": "dCap",
+        "gA": 0.05,
+        "min_step_change": -0.0006567598267409602
+      },
+      {
+        "ceiling": "dCap",
+        "gA": 0.1,
+        "min_step_change": -0.0006060632298875435
+      },
+      {
+        "ceiling": "dCap",
+        "gA": 0.14,
+        "min_step_change": -0.0006261746943648228
+      },
+      {
+        "ceiling": "dCap",
+        "gA": 0.145,
+        "min_step_change": -0.0006213098317131571
+      },
+      {
+        "ceiling": "hCap",
+        "gA": 0.05,
+        "min_step_change": -0.0015814779623675168
+      },
+      {
+        "ceiling": "hCap",
+        "gA": 0.1,
+        "min_step_change": -0.001692545575822435
+      },
+      {
+        "ceiling": "hCap",
+        "gA": 0.14,
+        "min_step_change": -0.0016774588185602402
+      },
+      {
+        "ceiling": "hCap",
+        "gA": 0.145,
+        "min_step_change": -0.0016751655073616867
+      }
+    ]
+  },
+  "gA_dense_scan": {
+    "points": 121,
+    "transitions": [
+      [
+        0.14400000000000002,
+        0.14425000000000002,
+        true,
+        false
+      ]
+    ],
+    "smooth_points": 57
+  },
+  "sCap_dense_scan": {
+    "0.142": {
+      "first_smooth_grid_capacity": 0.052000000000000005,
+      "transitions": [
+        [
+          0.05,
+          0.052000000000000005,
+          false,
+          true
+        ]
+      ]
+    },
+    "0.144": {
+      "first_smooth_grid_capacity": 0.112,
+      "transitions": [
+        [
+          0.11,
+          0.112,
+          false,
+          true
+        ]
+      ]
+    },
+    "0.145": {
+      "first_smooth_grid_capacity": 0.148,
+      "transitions": [
+        [
+          0.146,
+          0.148,
+          false,
+          true
+        ]
+      ]
+    },
+    "0.148": {
+      "first_smooth_grid_capacity": null,
+      "transitions": []
+    },
+    "0.15": {
+      "first_smooth_grid_capacity": null,
+      "transitions": []
+    }
+  },
+  "soft_credit_pv": {
+    "direct_sum": 1.2380952380952388,
+    "formula": 1.2380952380952381,
+    "abs_error": 6.661338147750939e-16,
+    "q": 0.9176470588235295
+  },
+  "E1_taxbase_capture": {
+    "baseline_capture_is_one": true,
+    "capture_formula_max_error": 0.0,
+    "tax_formula_max_error": 0.0,
+    "full_replacement_max_errors": {
+      "C": 0.0,
+      "tax": 0.0,
+      "B_gov": 0.0,
+      "H_debt": 0.0,
+      "ES": 0.0,
+      "EW": 0.0,
+      "Urem": 0.0,
+      "LD": 0.0
+    },
+    "erosion_gA010": {
+      "outcome": "crash",
+      "crash_type": "econ",
+      "minC": 0.2682048309021989,
+      "first_gate_t": 22
+    },
+    "partial_gA010": {
+      "outcome": "smooth",
+      "minC": 0.3541973178437328
+    }
+  },
+  "E2_signed_externalities": {
+    "common_split_max_errors": {
+      "-0.15": 0.0,
+      "0.15": 0.0
+    },
+    "mixed_net_employment_max_error": 2.220446049250313e-16,
+    "mixed_net_ratio_end": 1.114,
+    "critical_by_rho": {
+      "-0.3": 0.14881684303283693,
+      "-0.15": 0.14646445274353032,
+      "0.0": 0.14440365791320803,
+      "0.15": 0.14260268211364746,
+      "0.3": 0.14103348731994625
+    },
+    "critical_decreases_as_rho_increases": true
+  }
+}

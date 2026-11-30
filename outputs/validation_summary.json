@@ -1,0 +1,37 @@
+{
+  "g_anchored": 0.1442,
+  "g_container": 0.1402,
+  "g_workfare": 0.0965,
+  "real": {
+    "debt_ratio": 0.731,
+    "h_debt_ratio": 0.046,
+    "soe_emp_share": 0.073,
+    "land_share": 0.036,
+    "land_share_peak": 0.076
+  },
+  "ranges": {
+    "sCap": [
+      0.07,
+      0.15
+    ],
+    "land0": [
+      0.036,
+      0.076
+    ],
+    "hCap": [
+      0.0,
+      0.1
+    ],
+    "softRatio": [
+      0.0,
+      0.5
+    ]
+  },
+  "anchored": {
+    "sCap": 0.12,
+    "land0": 0.036,
+    "hCap": 0.05,
+    "softRatio": 0.5,
+    "dCap": 0.73
+  }
+}

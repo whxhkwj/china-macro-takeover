@@ -1,0 +1,28 @@
+========================================================================================
+M1 深化：数据锚定 + 外部检验 + 经验区间稳健性（无估计）
+========================================================================================
+V1 外部一致性检验（锚定参数 vs 真实统计量）
+  dCap   model=0.730 real=0.731 deviation=-0.1%
+  hCap   model=0.050; official hidden-debt ratio=0.046 (different concepts; no direct deviation)
+  sCap   model=0.120 real=0.073 deviation=+64.4%
+  land0  model=0.036 real=0.036 deviation=+0.0%
+  温和基准 gA=.01 输出检查：
+    debt_ratio_end <= dCap   PASS
+    h_debt_ratio_end <= hCap PASS
+    ES_end <= sCap           PASS
+    outcome smooth           PASS
+    minC >= floor            PASS
+
+----------------------------------------------------------------------------------------
+V2 现实锚定参数下的临界 gA（对照 workfare 引擎 .0965）
+  china (SOE producing, chi_S=.30, data-anchored) gA* = 0.1442
+  china (pure-container limit, chi_S=1.0)         gA* = 0.1402
+  workfare (engine)                               gA* = 0.0965
+  producing advantage over workfare = +49.5%
+
+V3 联合极端情景（参数同时取经验区间端点）下的临界 gA
+  worst     gA*=0.1423  gA=.10 -> smooth minC=0.406
+  anchored  gA*=0.1442  gA=.10 -> smooth minC=0.421
+  best      gA*=0.1476  gA=.10 -> smooth minC=0.453
+
+注：sCap 是国企就业容量上限；hCap=.05 是公共就业专项新增软信贷上限，不是全部 LGFV/隐性债务存量估计，不能与 4.6% 官方读数直接作偏差比较。

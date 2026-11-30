@@ -1,0 +1,8 @@
+{
+  "critical_gA_endog": 0.1445,
+  "critical_gA_fixed": 0.1442,
+  "hard_budget_chi_end": 0.1001,
+  "soft_budget_chi_end_0_5": 0.4942,
+  "soft_dependence_slope_0_to_0_5": 0.7882,
+  "initial_discount_crossing_softRatio": 0.2512755102040816
+}

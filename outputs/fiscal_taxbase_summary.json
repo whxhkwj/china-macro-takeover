@@ -1,0 +1,43 @@
+{
+  "baseline": {
+    "description": "Current taxable-capital-income closure",
+    "erosion": 0.0,
+    "replacement": 0.0,
+    "critical_gA": 0.14423122406005864,
+    "critical_is_upper_bound": false,
+    "critical_outcome": "crash",
+    "critical_crash_type": "path",
+    "critical_minC": 0.39962591780259055
+  },
+  "erosion": {
+    "description": "50% maximum capture erosion; no replacement",
+    "erosion": 0.5,
+    "replacement": 0.0,
+    "critical_gA": 0.07096599578857424,
+    "critical_is_upper_bound": false,
+    "critical_outcome": "crash",
+    "critical_crash_type": "econ",
+    "critical_minC": 0.29999780686055477
+  },
+  "partial_replacement": {
+    "description": "50% maximum erosion; 50% replaced",
+    "erosion": 0.5,
+    "replacement": 0.5,
+    "critical_gA": 0.14393962860107423,
+    "critical_is_upper_bound": false,
+    "critical_outcome": "crash",
+    "critical_crash_type": "path",
+    "critical_minC": 0.3370076976662097
+  },
+  "full_replacement": {
+    "description": "50% maximum erosion; fully replaced",
+    "erosion": 0.5,
+    "replacement": 1.0,
+    "critical_gA": 0.14423122406005864,
+    "critical_is_upper_bound": false,
+    "critical_outcome": "crash",
+    "critical_crash_type": "path",
+    "critical_minC": 0.39962591780259055
+  },
+  "identity_full_replacement_max_abs_tax_error": 0.0
+}

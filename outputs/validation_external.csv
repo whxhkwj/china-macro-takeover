@@ -1,0 +1,10 @@
+item,model,real,deviation_pct,note
+dCap,0.73,0.731,-0.1,direct
+hCap,0.05,0.046,,program-specific-capacity-not-total-stock
+sCap,0.12,0.073,64.4,capacity-vs-stock
+land0,0.036,0.036,0.0,direct
+check:debt_ratio_end <= dCap,,,,PASS
+check:h_debt_ratio_end <= hCap,,,,PASS
+check:ES_end <= sCap,,,,PASS
+check:outcome smooth,,,,PASS
+check:minC >= floor,,,,PASS

@@ -1,0 +1,156 @@
+{
+  "checks": 30,
+  "failures": [],
+  "results": [
+    {
+      "name": "state_archive_has_debt_stock",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "table3_H_end_gA_0.01",
+      "pass": true,
+      "detail": "0.4746"
+    },
+    {
+      "name": "table3_H_end_gA_0.05",
+      "pass": true,
+      "detail": "0.6335"
+    },
+    {
+      "name": "table3_H_end_gA_0.08",
+      "pass": true,
+      "detail": "0.6876"
+    },
+    {
+      "name": "table3_H_end_gA_0.10",
+      "pass": true,
+      "detail": "0.7049"
+    },
+    {
+      "name": "table3_H_end_gA_0.12",
+      "pass": true,
+      "detail": "0.7153"
+    },
+    {
+      "name": "table3_H_end_gA_0.14",
+      "pass": true,
+      "detail": "0.7219"
+    },
+    {
+      "name": "table3_H_end_gA_0.15",
+      "pass": true,
+      "detail": "0.7244"
+    },
+    {
+      "name": "table3_H_end_gA_0.20",
+      "pass": true,
+      "detail": "0.732"
+    },
+    {
+      "name": "table3_state_output_is_level",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "hidden_debt_ratio_cap_applies_to_ratio",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "experience_archive_model_label",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "experience_archive_complete_paths",
+      "pass": true,
+      "detail": "rows=240"
+    },
+    {
+      "name": "experience_periods_gA_0.05",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "experience_periods_gA_0.10",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "experience_periods_gA_0.14",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "experience_archive_matches_engine",
+      "pass": true,
+      "detail": "max_abs_diff=0"
+    },
+    {
+      "name": "omega_effective_capture",
+      "pass": true,
+      "detail": "effective labor capture is $\\omega_t\\sigma_{t-1}$"
+    },
+    {
+      "name": "definition_terminal_time",
+      "pass": true,
+      "detail": "at $t=T$"
+    },
+    {
+      "name": "definition_no_legacy_finite_time",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "calibration_consumption_floor",
+      "pass": true,
+      "detail": "$c_0$ (\\texttt{q} in code)"
+    },
+    {
+      "name": "calibration_early_window",
+      "pass": true,
+      "detail": "Early window & $10$ periods"
+    },
+    {
+      "name": "calibration_early_floor",
+      "pass": true,
+      "detail": "Early market-employment floor"
+    },
+    {
+      "name": "calibration_social_threshold",
+      "pass": true,
+      "detail": "Social-pressure threshold"
+    },
+    {
+      "name": "calibration_social_duration",
+      "pass": true,
+      "detail": "Social-pressure duration"
+    },
+    {
+      "name": "table3_output_level",
+      "pass": true,
+      "detail": "terminal state-sector output level in model units"
+    },
+    {
+      "name": "table3_debt_stock",
+      "pass": true,
+      "detail": "terminal hidden-debt stock in model units rather than a debt/GDP ratio"
+    },
+    {
+      "name": "d1_experience_main",
+      "pass": true,
+      "detail": "The paths and thresholds in this subsection use the experience-based specification"
+    },
+    {
+      "name": "d1_experience_caption",
+      "pass": true,
+      "detail": "Endogenous discount path under the experience-based learning"
+    },
+    {
+      "name": "d1_experience_archive_reference",
+      "pass": true,
+      "detail": "\\texttt{chi\\_endog\\_path\\_experience.csv}"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+config,gA_star
+fixed_simple,0.1442
+endog_simple,0.1445
+endog_experience,0.1444
+experience_hard,0.1443
+experience_anchor,0.1453

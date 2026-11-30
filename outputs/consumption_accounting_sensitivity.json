@@ -1,0 +1,16 @@
+{
+  "interpretation": "C_alt = C_reported - min(wS*ES,Y_S); diagnostic only",
+  "baseline_gA_0_10": {
+    "reported_minC": 0.42067492945174845,
+    "reported_argmin_t": 20,
+    "alternative_minC": 0.3907437846567165,
+    "alternative_argmin_t": 20,
+    "reported_minC_post_early": 0.42067492945174845,
+    "alternative_minC_post_early": 0.3907437846567165,
+    "self_financing_at_reported_argmin": 0.029931144795031943,
+    "reported_smooth": true,
+    "alternative_smooth": true
+  },
+  "critical_gA_reported": 0.14423122406005864,
+  "critical_gA_alternative_consumption": 0.14423115025163213
+}
