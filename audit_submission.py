@@ -230,7 +230,7 @@ def main():
     for group in re.findall(r'\\cite[tp]?\{([^}]+)\}', tex):
         citekeys.update(k.strip() for k in group.split(','))
     check('all_citations_in_bib', citekeys <= bibkeys, sorted(citekeys - bibkeys), [])
-    check('bib_entry_count_98', len(bibkeys) == 98, len(bibkeys), 98)
+    check('bib_entry_count_99', len(bibkeys) == 99, len(bibkeys), 99)
 
     # Every included bitmap is present and byte-identical to its code output.
     figures = re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+\.png)\}', tex)

@@ -576,10 +576,10 @@
       "expected": []
     },
     {
-      "name": "bib_entry_count_98",
+      "name": "bib_entry_count_99",
       "pass": true,
-      "observed": 98,
-      "expected": 98
+      "observed": 99,
+      "expected": 99
     },
     {
       "name": "ten_included_png_figures",
