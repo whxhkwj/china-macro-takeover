@@ -21,7 +21,7 @@ plt.rcParams.update({'font.size': 8.5, 'axes.grid': True,
                      'grid.alpha': 0.3, 'figure.dpi': 150})
 C = {'china': '#1f4e79', 'soft': '#c0392b', 'hard': '#2e7d32',
      'grey': '#7f8c8d', 'purple': '#8e44ad'}
-WORKFARE = 0.0965
+WORKFARE = 0.1402  # workfare-only threshold at the China baseline (same fiscal setting)
 
 
 def run(gA, **kw):
@@ -87,13 +87,13 @@ vals = [critical(), critical(crowd_elasticity=0.30),
         critical(crowd_elasticity=0.30, stigma_rate=2.0)]
 bars = a.bar(range(4), vals, color=C['china'], width=0.6)
 a.axhline(WORKFARE, ls='--', color=C['soft'], lw=1.2,
-          label='workfare %.4f' % WORKFARE)
+          label='workfare only, same fiscal setting: %.4f' % WORKFARE)
 a.set_xticks(range(4)); a.set_xticklabels(labels, fontsize=7.5)
 a.set_ylabel('critical $g_A^*$'); a.set_ylim(0.085, 0.152)
 for b, v in zip(bars, vals):
     a.text(b.get_x() + b.get_width() / 2, v + 0.0015, '%.4f' % v,
            ha='center', fontsize=7)
-a.set_title('(d) Threshold stays well above the workfare branch')
+a.set_title('(d) Threshold against the workfare-only level')
 a.legend(frameon=False, fontsize=7.5)
 
 fig.tight_layout()

@@ -21,7 +21,7 @@ plt.rcParams.update({'font.size': 9, 'axes.grid': True,
                      'grid.alpha': 0.3, 'figure.dpi': 140})
 C = {'china': '#1f4e79', 'soft': '#c0392b', 'hard': '#2e7d32',
      'grey': '#7f8c8d', 'purple': '#8e44ad'}
-WORKFARE = 0.0965
+WORKFARE = 0.1402  # workfare-only threshold at the China baseline (same fiscal setting)
 
 
 def save(fig, name):
@@ -52,7 +52,7 @@ def fig1():
     colors = [C['china'] if v >= 0.142 else C['soft'] for v in vals]
     bars = ax.bar(range(len(vals)), vals, color=colors, width=0.62)
     ax.axhline(WORKFARE, ls='--', color=C['grey'], lw=1.2,
-               label='single-channel workfare gA*=%.4f' % WORKFARE)
+               label='workfare only, same fiscal setting: gA*=%.4f' % WORKFARE)
     ax.set_xticks(range(len(labels)))
     ax.set_xticklabels(labels, rotation=30, ha='right', fontsize=7.5)
     ax.set_ylabel('critical threshold  $g_A^*$')
@@ -123,7 +123,7 @@ def fig4():
     ax = axes[0]
     ax.hist(gstars, bins=28, color=C['china'], alpha=0.85)
     ax.axvline(WORKFARE, ls='--', color=C['soft'], lw=1.3,
-               label='workfare %.4f' % WORKFARE)
+               label='workfare only, same fiscal setting: %.4f' % WORKFARE)
     ax.set_xlabel('$g_A^*$'); ax.set_ylabel('count')
     ax.set_title('Monte Carlo threshold (n=400)')
     ax.legend(frameon=False, fontsize=8)

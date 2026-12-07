@@ -76,6 +76,9 @@ def main():
     critical = json.loads((OUT / 'critical_gA.json').read_text())
     check('critical_workfare_exact', close(critical['workfare'], 0.0965), critical['workfare'], 0.0965)
     check('critical_china_exact', close(critical['china'], 0.1442), critical['china'], 0.1442)
+    # CALIBER: 0.0965 is workfare under the balanced-budget closure (zero fiscal
+    # space); 0.1442 is the reservoir under the China fiscal gate. This gain mixes
+    # two settings. See CALIBER_NOTE_fiscal_setting.md for the same-setting value.
     gain = 100 * (0.1442 / 0.0965 - 1)
     check('critical_gain_49pct', round(gain) == 49, gain, 'about 49')
     for snippet in [r'No policy & $\leq 0.005$ & $\leq 0.05$ \\',

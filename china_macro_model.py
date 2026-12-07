@@ -569,6 +569,13 @@ if __name__ == '__main__':
     cp = ChinaParams(tau=0.15, chi_endog=False)
     rc = simulate_china(cp)
     print(line_china(rc))
+    # NOTE: the 'workfare' line above is the engine's balanced-budget closure
+    # (current tax only: no borrowing, no land revenue), i.e. ZERO fiscal space.
+    # It is not compared at the same fiscal setting as the 'china' line.
+    # The same-setting comparison is workfare alone under the China fiscal gate:
+    rw = simulate_china(ChinaParams(tau=0.15, chi_endog=False, sCap=0.0))
+    print('%9s : outcome=%10s minC=%.3f (workfare alone, SAME fiscal gate as china)'
+          % ('workfare*', rw['outcome'], rw['minC']))
     print('fiscal closure max unfin = %.2e' % np.max(rc['unfin_gap'][1:]))
     assert parity_ok, 'parity failed'
     assert np.max(rc['unfin_gap'][1:]) < 1e-8, 'fiscal closure broken'
