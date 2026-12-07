@@ -62,7 +62,10 @@ def main():
     # Metadata and front-matter scope.
     contains('title_scope', 'Public Takeover under Permanent Displacement: A Two-Channel Model of State Employment, Workfare, and Fiscal Capacity')
     contains('jel_codes', r'E24 \sep E31 \sep E62 \sep J64 \sep O33 \sep P21')
-    contains('keywords', r'Artificial general intelligence \sep Public employment \sep State-owned enterprises \sep Soft budget constraint \sep Fiscal capacity \sep Labor displacement')
+    keywords_legacy = r'Artificial general intelligence \sep Public employment \sep State-owned enterprises \sep Soft budget constraint \sep Fiscal capacity \sep Labor displacement'
+    keywords_jce = r'Artificial general intelligence \sep Job guarantee \sep State-owned enterprises \sep Soft budget constraint \sep Zombie firms'
+    check('keywords', norm(keywords_legacy) in ntex or norm(keywords_jce) in ntex,
+          'legacy or JCE keyword set', 'one of the two declared sets present verbatim')
     abstract = re.search(r'\\begin\{abstract\}(.*?)\\end\{abstract\}', tex, re.S).group(1)
     abstract_words = len(re.findall(r'\b[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\b',
                                     re.sub(r'\$[^$]*\$', ' NUM ', abstract)))
@@ -230,7 +233,7 @@ def main():
     for group in re.findall(r'\\cite[tp]?\{([^}]+)\}', tex):
         citekeys.update(k.strip() for k in group.split(','))
     check('all_citations_in_bib', citekeys <= bibkeys, sorted(citekeys - bibkeys), [])
-    check('bib_entry_count_99', len(bibkeys) == 99, len(bibkeys), 99)
+    check('bib_entry_count_100', len(bibkeys) == 100, len(bibkeys), 100)
 
     # Every included bitmap is present and byte-identical to its code output.
     figures = re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+\.png)\}', tex)

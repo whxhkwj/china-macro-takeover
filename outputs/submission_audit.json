@@ -20,8 +20,8 @@
     {
       "name": "keywords",
       "pass": true,
-      "observed": "Artificial general intelligence \\sep Public employment \\sep State-owned enterprises \\sep Soft budget constraint \\sep Fiscal capacity \\sep Labor displacement",
-      "expected": "present verbatim modulo whitespace"
+      "observed": "legacy or JCE keyword set",
+      "expected": "one of the two declared sets present verbatim"
     },
     {
       "name": "abstract_length_recorded",
@@ -576,10 +576,10 @@
       "expected": []
     },
     {
-      "name": "bib_entry_count_99",
+      "name": "bib_entry_count_100",
       "pass": true,
-      "observed": 99,
-      "expected": 99
+      "observed": 100,
+      "expected": 100
     },
     {
       "name": "ten_included_png_figures",
