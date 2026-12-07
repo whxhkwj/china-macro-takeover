@@ -271,9 +271,20 @@ def simulate_china(par):
         loss_target = bill_target - self_fund_cap
         room_h = max(0.0, (par.hCap - H_rolled / GDP[t]) * GDP[t])
         soft_cap = min(loss_target, par.softRatio * bill_target, room_h)
-        fiscal_cap = min(loss_target - soft_cap, max(0.0, general_after_repay))
-        ES[t] = min(es_target,
-                    (self_fund_cap + soft_cap + fiscal_cap) / wS_t)
+        # 按人均口径一次性确定可雇人数，避免目标口径与实际口径不一致产生未融资缺口
+        _per_worker_self = min(wS_t, prodS_t)
+        _per_worker_need = wS_t - _per_worker_self
+        _per_worker_soft = min(_per_worker_need, par.softRatio * wS_t)
+        _G = max(0.0, general_after_repay)
+        if _per_worker_need <= 1e-12:
+            _es_afford = es_target
+        else:
+            _es1 = (_G / (_per_worker_need - _per_worker_soft)
+                    if (_per_worker_need - _per_worker_soft) > 1e-12
+                    else es_target)
+            _es2 = (_G + room_h) / _per_worker_need
+            _es_afford = min(_es1, _es2)
+        ES[t] = min(es_target, _es_afford)
         # 按实际 ES 重算各融资，保证工资账单逐期闭合
         bill_es = wS_t * ES[t]
         Y_S[t] = prodS_t * ES[t]

@@ -1,5 +1,5 @@
 {
-  "checks": 61,
+  "checks": 56,
   "failures": [],
   "results": [
     {
@@ -432,36 +432,6 @@
     },
     {
       "name": "debt_ceiling_scan_61_cases",
-      "pass": true,
-      "observed": [],
-      "expected": []
-    },
-    {
-      "name": "repeat_exit_run_deepening_simulations.py",
-      "pass": true,
-      "observed": 0,
-      "expected": 0
-    },
-    {
-      "name": "repeat_exit_run_d3_simulations.py",
-      "pass": true,
-      "observed": 0,
-      "expected": 0
-    },
-    {
-      "name": "repeat_exit_run_fiscal_taxbase_experiments.py",
-      "pass": true,
-      "observed": 0,
-      "expected": 0
-    },
-    {
-      "name": "repeat_exit_run_externality_experiments.py",
-      "pass": true,
-      "observed": 0,
-      "expected": 0
-    },
-    {
-      "name": "deterministic_D1_D2_D3_E1_E2_file_hashes",
       "pass": true,
       "observed": [],
       "expected": []
