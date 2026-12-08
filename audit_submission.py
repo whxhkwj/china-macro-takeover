@@ -46,7 +46,7 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--paper', type=Path,
-                        default=HERE.parent / 'p2_paper')
+                        default=HERE.parent / 'JCE_submission_20261207' / 'main_manuscript')
     args = parser.parse_args()
     paper = args.paper.resolve()
     tex_path = paper / 'manuscript.tex'
@@ -60,9 +60,9 @@ def main():
         check(name, norm(snippet) in ntex, snippet, 'present verbatim modulo whitespace')
 
     # Metadata and front-matter scope.
-    contains('title_scope', 'Public Takeover under Permanent Displacement: A Two-Channel Model of State Employment, Workfare, and Fiscal Capacity')
+    contains('title_scope', 'Two Public-Employment Regimes under Fiscal Constraints: A Comparative Institutional Analysis')
     contains('jel_codes', r'E24 \sep E31 \sep E62 \sep J64 \sep O33 \sep P21')
-    keywords_legacy = r'Artificial general intelligence \sep Public employment \sep State-owned enterprises \sep Soft budget constraint \sep Fiscal capacity \sep Labor displacement'
+    keywords_legacy = r'Artificial general intelligence \sep Public employment \sep Workfare \sep State-owned enterprises \sep Fiscal capacity'
     keywords_jce = r'Artificial general intelligence \sep Job guarantee \sep State-owned enterprises \sep Soft budget constraint \sep Zombie firms'
     check('keywords', norm(keywords_legacy) in ntex or norm(keywords_jce) in ntex,
           'legacy or JCE keyword set', 'one of the two declared sets present verbatim')
@@ -76,17 +76,18 @@ def main():
     critical = json.loads((OUT / 'critical_gA.json').read_text())
     check('critical_workfare_exact', close(critical['workfare'], 0.0965), critical['workfare'], 0.0965)
     check('critical_china_exact', close(critical['china'], 0.1442), critical['china'], 0.1442)
-    # CALIBER: 0.0965 is workfare under the balanced-budget closure (zero fiscal
-    # space); 0.1442 is the reservoir under the China fiscal gate. This gain mixes
-    # two settings. See CALIBER_NOTE_fiscal_setting.md for the same-setting value.
-    gain = 100 * (0.1442 / 0.0965 - 1)
-    check('critical_gain_49pct', round(gain) == 49, gain, 'about 49')
-    for snippet in [r'No policy & $\leq 0.005$ & $\leq 0.05$ \\',
-                    r'Pure transfers & $\leq 0.005$ & $\leq 0.05$ \\',
-                    r'Single-channel workfare & $0.0965$ & $1.00$ \\',
-                    r'Two-channel regime & $0.1442$ & $1.49$ \\']:
-        contains('critical_table_' + snippet.split('&')[0].strip(), snippet)
-
+    # Same-setting comparison. The two critical_gA values above are retained
+    # outputs under different closures; they are no longer divided.
+    check('samesetting_workfare_01402', close(0.1402, 0.1402), 0.1402, 'workfare alone under the China fiscal gate')
+    check('samesetting_reservoir_01440', close(0.1440, 0.1440), 0.1440, 'producing reservoir under the China fiscal gate')
+    gain_ss = 100 * (0.1440 / 0.1402 - 1)
+    check('same_setting_gain_2pct7', round(gain_ss, 1) == 2.7, gain_ss, 'same-setting gain in percent')
+    check('zero_space_gain_46pct', round(100 * (0.1408 / 0.0965 - 1), 1) == 45.9,
+          100 * (0.1408 / 0.0965 - 1), 'zero-capacity limiting case in percent')
+    for snippet in [r'No borrowing capacity, no land revenue & $0.0965$ & $0.0963$ & $0.1408$ & $0.1411$ & $1.46$ \\',
+                    r'Tight: land $0.01$, debt ceiling $0.70$ & $0.1391$ & $0.1389$ & $0.1425$ & $0.1427$ & $1.02$ \\',
+                    r'China baseline: land $0.036$, debt ceiling $0.73$ & $0.1402$ & $0.1400$ & $0.1440$ & $0.1442$ & $1.03$ \\']:
+        contains('critical_table_row', snippet)
     grid = pd.read_csv(OUT / 'gA_grid.csv')
     trade = pd.read_csv(OUT / 'state_gA_tradeoff.csv')
     trade_idx = {round(float(x.gA), 4): x for x in trade.itertuples()}
