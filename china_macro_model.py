@@ -67,6 +67,8 @@ class ChinaParams(unified.Params):
         # 默认 erosion=0，严格退回既有资本所得税口径；两者均为情景参数而非估计值。
         self.tax_capture_erosion = 0.0
         self.tax_replacement = 0.0
+        # AI 租金税（情景参数）：对自动化任务对应的资本收入所征的专项附加税，默认 0
+        self.ai_levy = 0.0
         self.wW = 0.85            # 以工代赈工资（fixed 常数，沿用工赈 0.85）
         self.land0 = 0.036        # 初始土地出让收入/GDP（2024 实测 3.6%，历史峰值 7.6%）
         self.landDecay = 0.03     # 土地收入年下降率（情景）
@@ -91,7 +93,7 @@ def simulate_china(par):
     T = par.T
     It = np.zeros(T); Nt = np.zeros(T); nlab = np.zeros(T)
     LD = np.zeros(T); sL = np.zeros(T)
-    GDP = np.zeros(T); cap_inc = np.zeros(T); tax = np.zeros(T)
+    GDP = np.zeros(T); cap_inc = np.zeros(T); tax = np.zeros(T); levy = np.zeros(T)
     auto_task_share = np.zeros(T); tax_capture = np.ones(T)
     P = np.zeros(T); D = np.zeros(T); C = np.zeros(T); pi = np.zeros(T)
     phi = np.zeros(T); u = np.zeros(T); i_arr = np.zeros(T); rd = np.zeros(T)
@@ -146,6 +148,7 @@ def simulate_china(par):
         1.0 - par.tax_capture_erosion * (1.0 - par.tax_replacement)
         * auto_task_share[0], 0.0, 1.0)
     tax[0] = par.tau * cap_inc[0] * tax_capture[0]
+    levy[0] = par.ai_levy * auto_task_share[0] * cap_inc[0]
     cap_share[0] = 1.0
     skill[0] = (LD[0] + EP[0] + Urem[0] * (1 - par.delta_skill)) / par.LS
     stress[0] = par.alpha_s * (Urem[0] / par.LS)
@@ -249,6 +252,7 @@ def simulate_china(par):
             1.0 - par.tax_capture_erosion * (1.0 - par.tax_replacement)
             * auto_task_share[t], 0.0, 1.0)
         tax[t] = par.tau * cap_inc[t] * tax_capture[t]
+        levy[t] = par.ai_levy * auto_task_share[t] * cap_inc[t]
 
         # ========= 中国双通道财政块（唯一替换引擎的部分）=========
         B_rolled = B_gov[t - 1] * (1 + i_arr[t - 1])
@@ -258,7 +262,7 @@ def simulate_china(par):
         # 显性债务空间：dCap 硬约束（按当期 GDP）
         explicit_room = max(0.0, (par.dCap - B_rolled / GDP[t]) * GDP[t])
         # 一般公共预算：上一期税（沿用引擎时点）+ 土地 + 显性债务空间，先还软债
-        general_resource = tax[t - 1] + land[t] + explicit_room
+        general_resource = tax[t - 1] + levy[t - 1] + land[t] + explicit_room
         general_after_repay = general_resource - h_repay
 
         # --- 6a. 国企 ES：生产 + 容量 + 软预算（硬化预算下内生选择）---
@@ -326,7 +330,7 @@ def simulate_china(par):
         Eplan[t] = wW_t * EP_plan
         funded = wS_t * ES[t] + wW_t * EW[t]
         cap_share[t] = funded / Eplan[t] if Eplan[t] > 0 else 1.0
-        shortfall[t] = max(0.0, Eplan[t] - (tax[t - 1] + land[t]))
+        shortfall[t] = max(0.0, Eplan[t] - (tax[t - 1] + levy[t - 1] + land[t]))
 
         # --- 6c. 债务闭合 ---
         H_debt[t] = H_rolled + soft_credit[t] - h_repay
@@ -335,7 +339,7 @@ def simulate_china(par):
         hcap_hit[t] = 1.0 if H_debt[t] / GDP[t] >= par.hCap - 1e-9 else 0.0
         # 一般财政承担：软债偿还 + 国企净亏损补贴 + 工赈
         general_spend = h_repay + es_fiscal + wW_t * EW[t]
-        deficit[t] = max(0.0, general_spend - tax[t - 1] - land[t])
+        deficit[t] = max(0.0, general_spend - tax[t - 1] - levy[t - 1] - land[t])
         B_gov[t] = B_rolled + deficit[t]
         # 会计闭合：国企产出已自融资 self_fund，外部支出须由软信贷+一般预算覆盖
         unfin_gap[t] = max(0.0,
@@ -439,7 +443,7 @@ def simulate_china(par):
                 u=u, b=b, w_real=w_real, wS_path=wS_arr,
                 omega=omega_arr, skill=skill,
                 stress=stress, ES=ES, EW=EW, EP=EP, Urem=Urem, TM=TM,
-                B_gov=B_gov, H_debt=H_debt, land=land, deficit=deficit,
+                B_gov=B_gov, H_debt=H_debt, land=land, levy=levy, deficit=deficit,
                 soft_credit=soft_credit, unfin_gap=unfin_gap,
                 Y_S=Y_S, eff_loss=eff_loss, GDP_total=GDP_total,
                 chi_S=chi_S_arr, experience=experience, loop_gain=loop_gain,
