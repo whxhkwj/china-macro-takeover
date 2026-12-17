@@ -158,12 +158,21 @@ def f4(n=400):
         gstars.append(g); netratios.append(r['net_employment_ratio'])
         crowds.append(cr); stigmas.append(st); decays.append(sd)
     gstars = np.array(gstars); netratios = np.array(netratios)
+    # The MC uses the China fiscal configuration. The relevant workfare
+    # comparator is 0.1402; 0.0965 is the separate zero-fiscal-space corner.
+    china_workfare_gA = 0.1402
+    zero_space_workfare_gA = 0.0965
+    prob_above_china = round(float(np.mean(gstars > china_workfare_gA)), 4)
     res = {
         'n': n,
         'gA_star': _stats(gstars),
         'net_employment_ratio': _stats(netratios),
         'prob_net_ratio_above_0_5': round(float(np.mean(netratios > 0.5)), 4),
-        'prob_gA_above_workfare': round(float(np.mean(gstars > 0.0965)), 4),
+        'workfare_comparator_gA': china_workfare_gA,
+        'prob_gA_above_workfare': prob_above_china,
+        'prob_gA_above_china_workfare': prob_above_china,
+        'prob_gA_above_zero_space_workfare': round(
+            float(np.mean(gstars > zero_space_workfare_gA)), 4),
     }
     with open(os.path.join(OUTPUTS, 'd3_f4_montecarlo.json'), 'w',
               encoding='utf-8') as f:

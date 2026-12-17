@@ -19,5 +19,8 @@
     "max": 0.9999
   },
   "prob_net_ratio_above_0_5": 1.0,
-  "prob_gA_above_workfare": 1.0
+  "workfare_comparator_gA": 0.1402,
+  "prob_gA_above_workfare": 0.9775,
+  "prob_gA_above_china_workfare": 0.9775,
+  "prob_gA_above_zero_space_workfare": 1.0
 }

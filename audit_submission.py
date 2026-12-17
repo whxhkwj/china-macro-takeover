@@ -168,7 +168,9 @@ def main():
     check('mc_n400', mc['n'] == 400)
     check('mc_interval', close(mc['gA_star']['p05'], 0.1403) and close(mc['gA_star']['p95'], 0.1436))
     check('mc_mean_sd', close(mc['gA_star']['mean'], 0.1420) and close(mc['gA_star']['sd'], 0.001))
-    check('mc_probabilities', mc['prob_net_ratio_above_0_5'] == 1.0 and mc['prob_gA_above_workfare'] == 1.0)
+    check('mc_probabilities', mc['prob_net_ratio_above_0_5'] == 1.0
+          and close(mc['prob_gA_above_china_workfare'], 0.9775)
+          and mc['prob_gA_above_zero_space_workfare'] == 1.0)
     d2 = pd.read_csv(OUT / 'd2_critical.csv')
     check('d2_all_cross_t7', (d2.cross_t == 7).all() and np.allclose(d2.w_real_crit, 0.8889, atol=5e-5))
     d2a = pd.read_csv(OUT / 'd2_anchor.csv')
@@ -242,7 +244,7 @@ def main():
 
     # Every included bitmap is present and byte-identical to its code output.
     figures = re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+\.png)\}', tex)
-    check('ten_included_png_figures', len(figures) == 10, figures, 10)
+    check('eleven_included_png_figures', len(figures) == 11, figures, 11)
     for name in figures:
         basename = Path(name).name
         pfig = paper / 'figures' / basename
