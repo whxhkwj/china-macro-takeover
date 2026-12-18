@@ -121,15 +121,21 @@ sweeps = {
     'dCap': [0.50, 0.73, 1.00],
 }
 fig, ax = plt.subplots(1, 5, figsize=(13, 2.8))
+param_labels = {
+    'sCap': r'Reservoir capacity $\bar{s}$',
+    'softRatio': r'Soft-credit ratio $\rho^{soft}$',
+    'hCap': r'Hidden-debt ceiling $h^{cap}$',
+    'landDecay': r'Land revenue decay $\delta^{land}$',
+    'dCap': r'Debt ceiling $d^{cap}$',
+}
 for k, (pname, vals) in enumerate(sweeps.items()):
     mc = [m.simulate_china(p2_params(gA=0.10, **{pname: v}))['minC']
           for v in vals]
     ax[k].plot(vals, mc, marker='o', ms=3, color='#2ca02c')
     ax[k].axhline(0.30, color='k', ls='--', lw=0.8)
-    ax[k].set_xlabel(pname); ax[k].set_title(pname, fontsize=8)
+    ax[k].set_xlabel(param_labels[pname])
     if k == 0:
-        ax[k].set_ylabel('minC')
-fig.suptitle('Single-factor sensitivity ($g_A=0.10$; minimum consumption)', fontsize=9)
+        ax[k].set_ylabel('Minimum consumption')
 fig.tight_layout()
 fig.savefig(os.path.join(OUTPUTS, 'fig3_sensitivity.pdf'))
 fig.savefig(os.path.join(OUTPUTS, 'fig3_sensitivity.png'))

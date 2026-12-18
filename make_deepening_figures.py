@@ -43,7 +43,7 @@ def fig1():
     path_rows = []
     for g in [0.05, 0.10, 0.14]:
         p, r = run(g)
-        ax.plot(r['chi_S'], label='gA=%.2f' % g, lw=1.6)
+        ax.plot(r['chi_S'], label=r'$g_A=%.2f$' % g, lw=1.6)
         bill = p.wS * r['ES']
         soft_dep = np.divide(r['soft_credit'], bill,
                              out=np.zeros_like(bill), where=bill > 0)
@@ -70,11 +70,11 @@ def fig2():
     fig, ax = plt.subplots(figsize=(6.2, 3.6))
     ax.plot(r['coverage'], color=C['soft'], lw=1.6, label='actual coverage')
     ax.plot(cov_best, color=C['hard'], lw=1.4, ls='--',
-            label='best achievable (chi=floor)')
+            label='best achievable at the learning floor')
     ax.axhline(1.0, color=C['grey'], lw=1)
     tz = int(np.argmax(r['w_real'] < wcrit))
     ax.axvline(tz, color=C['anchor'], lw=1.2, ls=':')
-    ax.annotate('irreversibility  t=%d' % tz, xy=(tz, 0.95),
+    ax.annotate(r'Irreversibility point, $t=%d$' % tz, xy=(tz, 0.95),
                 xytext=(tz + 6, 0.9), fontsize=8, color=C['anchor'])
     ax.set_xlabel('time'); ax.set_ylabel('cash-flow coverage')
     ax.set_ylim(0, 1.15)
@@ -96,12 +96,12 @@ def fig3():
             cov[i, j] = r['coverage_end']
     fig, axes = plt.subplots(1, 2, figsize=(8.4, 3.2), sharey=True)
     for ax, mat, title in zip(
-            axes, [smooth, cov], ['smooth=1/crash=0', 'terminal coverage']):
+            axes, [smooth, cov], ['Smooth/crash outcome', 'Terminal coverage']):
         im = ax.imshow(mat, aspect='auto', origin='lower', cmap='RdYlGn',
                        extent=[gAs[0], gAs[-1], 0, len(srs) - 1])
         ax.set_yticks(range(len(srs))); ax.set_yticklabels(srs)
-        ax.set_xlabel('gA'); ax.set_title(title, fontsize=9)
-    axes[0].set_ylabel('softRatio')
+        ax.set_xlabel(r'Displacement speed $g_A$'); ax.set_title(title, fontsize=9)
+    axes[0].set_ylabel('Soft-credit ratio')
     fig.colorbar(im, ax=axes, fraction=0.04)
     save(fig, 'figd2_phase')
 

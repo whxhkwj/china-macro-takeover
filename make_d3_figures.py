@@ -129,7 +129,8 @@ def fig4():
     ax.legend(frameon=False, fontsize=8)
     ax = axes[1]
     ax.hist(netr, bins=28, color=C['hard'], alpha=0.85)
-    ax.axvline(0.5, ls='--', color=C['soft'], lw=1.3, label='net ratio 0.5')
+    ax.axvline(0.5, ls='--', color=C['soft'], lw=1.3,
+               label='Net-employment threshold $0.5$')
     ax.set_xlabel('net employment ratio'); ax.set_ylabel('count')
     ax.set_title('Net employment ratio distribution')
     ax.legend(frameon=False, fontsize=8)
