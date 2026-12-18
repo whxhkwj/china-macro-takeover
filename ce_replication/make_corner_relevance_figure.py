@@ -4,6 +4,7 @@ distribution of general government debt across 122 non-high-income economies
 (IMF DataMapper, 2024). Model curve: family A_debt_at_cap in fiscal_corner_sweep.
 """
 import csv
+import json
 import os
 
 import matplotlib
@@ -14,11 +15,17 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SWEEP = os.path.join(HERE, 'results', 'fiscal_corner_sweep.csv')
+DEBT_JSON = os.path.join(ROOT, 'empirical_replication', 'results',
+                         'debt_distribution.json')
 OUT = os.path.join(ROOT, 'outputs', 'fig6_corner_relevance.png')
 
 # empirical quantiles of gross government debt/GDP, 2024, n=122
-QUANTILES = [('P10', 0.245), ('P25', 0.354), ('Median', 0.538),
-             ('P75', 0.759), ('P90', 0.976)]
+with open(DEBT_JSON, encoding='utf-8') as f:
+    _debt = json.load(f)
+QUANTILES = [('P10', _debt['p10']), ('P25', _debt['p25']),
+             ('Median', _debt['median']), ('P75', _debt['p75']),
+             ('P90', _debt['p90'])]
+P10 = _debt['p10']
 
 dcap, adv = [], []
 with open(SWEEP, newline='') as f:
@@ -42,15 +49,15 @@ cmap = plt.cm.copper
 for i, (name, q) in enumerate(QUANTILES):
     ax.axvline(q, ls='--', lw=1.1, color=cmap(0.25 + 0.13 * i),
                alpha=0.85)
-    ax.annotate('%s\n%.0f%%' % (name, 100 * q), xy=(q, 0.965),
+    ax.annotate('%s\n%.1f%%' % (name, 100 * q), xy=(q, 0.965),
                 xycoords=('data', 'axes fraction'), ha='center', va='top',
                 fontsize=7.5, color='#5a3a1b')
 
 # advantage at the empirical P10 (interpolated)
-adv_p10 = float(np.interp(0.245, dcap, adv))
-ax.plot([0.245], [adv_p10], marker='D', color='#c0392b', ms=6, zorder=5)
+adv_p10 = float(np.interp(P10, dcap, adv))
+ax.plot([P10], [adv_p10], marker='D', color='#c0392b', ms=6, zorder=5)
 ax.annotate('At P10 debt: advantage %.1f%%' % adv_p10,
-            xy=(0.245, adv_p10), xytext=(0.30, 30),
+            xy=(P10, adv_p10), xytext=(0.30, 30),
             arrowprops=dict(arrowstyle='->', color='#c0392b', lw=1),
             fontsize=8, color='#c0392b')
 
