@@ -18,7 +18,9 @@ V2 现实锚定参数下的临界 gA（对照 workfare 引擎 .0965）
   china (SOE producing, chi_S=.30, data-anchored) gA* = 0.1442
   china (pure-container limit, chi_S=1.0)         gA* = 0.1402
   workfare (engine)                               gA* = 0.0965
-  producing advantage over workfare = +49.5%
+  cross-setting gap vs zero-borrowing workfare benchmark = +49.5%
+  note: this compares the China producing calibration with the zero-space
+  workfare benchmark; it is not the same-fiscal E1 regime advantage.
 
 V3 联合极端情景（参数同时取经验区间端点）下的临界 gA
   worst     gA*=0.1423  gA=.10 -> smooth minC=0.406

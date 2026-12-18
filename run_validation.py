@@ -148,8 +148,10 @@ def main():
     say('  china (SOE producing, chi_S=.30, data-anchored) gA* = %.4f' % g_anchored)
     say('  china (pure-container limit, chi_S=1.0)         gA* = %.4f' % g_container)
     say('  workfare (engine)                               gA* = 0.0965')
-    say('  producing advantage over workfare = %+.1f%%'
+    say('  cross-setting gap vs zero-borrowing workfare benchmark = %+.1f%%'
         % ((g_anchored - 0.0965) / 0.0965 * 100))
+    say('  note: this compares the China producing calibration with the zero-space')
+    say('  workfare benchmark; it is not the same-fiscal E1 regime advantage.')
     say('')
     sc_rows = joint_scenarios(log)
     say('')
