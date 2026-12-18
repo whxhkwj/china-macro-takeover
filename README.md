@@ -37,7 +37,8 @@ AGI 过度替代劳动、市场就业单调趋零的情景下，中国的双通�
 | `make_repro_manifest.py` | 生成代码与输出文件的 SHA-256 清单 |
 | `design_note.md`、`data_anchors.md` | 结构设计、方程、参数和数据锚定说明 |
 | `outputs/` | 全部 CSV、JSON、TXT、PDF、PNG 结果与图形；本地复跑日志不入库 |
-| `requirements.txt` | 标准科学 Python 依赖：numpy、matplotlib |
+| `requirements.txt` | 标准科学 Python 依赖：numpy、matplotlib、pandas、statsmodels |
+| `empirical_replication/` | CE 投稿的跨国实证范围检验：原始公开数据、构建面板与回归脚本、结果表 |
 
 ## 环境与复跑
 
@@ -53,6 +54,23 @@ python rerun_all.py
 全部配图，并把论文使用的图片同步到 `../p2_paper/figures/`。需要 numpy 与
 matplotlib；不需要联网下载数据。第二阶段配给实验不属于本版 P2 正文，故不在
 默认管线中。
+
+## 实证范围检验复现包（`empirical_replication/`）
+
+CE 投稿第 7 节“Empirical Scope Check”的完整复现材料。原始数据（ILO、World Bank、
+IMF）已随包归档在 `empirical_replication/raw/`，不需要联网下载。依次运行：
+
+```
+cd empirical_replication
+python build_panel.py       # 生成 panel.csv
+python run_analysis.py      # 基准衰退面板与 COVID 事件回归
+python run_analysis2.py     # 非高收入样本、二次项、尾部检验
+python run_upgraded.py      # 公共企业就业份额与债务头寸的升级设计
+python labor_hoarding.py    # 劳动囤积机制检验
+```
+
+输出写入 `empirical_replication/results/`。除 numpy、matplotlib 外还需要 `pandas` 与
+`statsmodels`（见 `requirements.txt`）。
 
 ### 表3与 D1 的归档口径
 

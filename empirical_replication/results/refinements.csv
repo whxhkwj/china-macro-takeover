@@ -1,0 +1,9 @@
+spec,term,coef,p
+non-high-income,PSE,-0.0911,0.1035
+non-high-income,PSE:F,-0.0003,0.9749
+quadratic,PSE,-0.0617,0.3097
+quadratic,PSE:F,-0.0047,0.8023
+quadratic,PSE:F2,0.001,0.6336
+tail test,PSE,-0.0702,0.0644
+tail test,lowcap,0.1953,0.8568
+tail test,PSE:lowcap,0.1002,0.4813

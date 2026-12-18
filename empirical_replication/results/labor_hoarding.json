@@ -1,0 +1,10 @@
+{
+  "cyclicality_private": 0.0053,
+  "cyclicality_soe": 0.0017,
+  "interaction_gdp_x_soe": -0.0036,
+  "interaction_p": 0.0683,
+  "volatility_private": 0.0914,
+  "volatility_soe": 0.1103,
+  "n_obs": 356,
+  "n_countries": 23
+}

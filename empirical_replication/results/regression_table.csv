@@ -1,0 +1,25 @@
+model,term,coef,se,p
+Recession panel,PSE,-0.036,0.0531,0.4974
+Recession panel,F,-0.0678,0.0511,0.1846
+Recession panel,PSE:F,-0.0036,0.0081,0.6598
+Recession panel,Intercept,-2.7234,1.9885,0.1708
+Recession + region,PSE,-0.0016,0.0723,0.9819
+Recession + region,F,-0.0207,0.0521,0.6909
+Recession + region,PSE:F,-0.006,0.0108,0.5749
+Recession + region,Intercept,-3.9739,3.1385,0.2055
+Recession (debt),PSE,-0.0467,0.0348,0.1792
+Recession (debt),H,0.0067,0.0058,0.2443
+Recession (debt),PSE:H,-0.0011,0.0008,0.1664
+Recession (debt),Intercept,-3.2735,1.9469,0.0927
+COVID event,PSE,-0.0158,0.0699,0.8226
+COVID event,F,-0.1517,0.0668,0.0283
+COVID event,PSE:F,-0.0127,0.0137,0.361
+COVID event,Intercept,-2.9791,2.8792,0.3066
+COVID (GDP outcome),PSE,0.0222,0.1342,0.8693
+COVID (GDP outcome),F,-0.0082,0.1283,0.9493
+COVID (GDP outcome),PSE:F,0.025,0.0263,0.3469
+COVID (GDP outcome),Intercept,-4.3202,5.5267,0.4387
+COVID (debt),PSE,-0.1101,0.0626,0.0855
+COVID (debt),H,0.0107,0.0111,0.3405
+COVID (debt),PSE:H,0.0008,0.002,0.6804
+COVID (debt),Intercept,-5.1055,2.942,0.0898

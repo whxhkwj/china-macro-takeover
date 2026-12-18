@@ -1,0 +1,14 @@
+sample,spec,term,coef,p
+recession,linear,SOE,0.0716,0.2683
+recession,linear,SOE:HR,-0.0028,0.2594
+recession,quadratic,SOE,0.0455,0.452
+recession,quadratic,SOE:HR,-0.0137,0.038
+recession,quadratic,SOE:HR2,0.0002,0.0855
+recession,corner,SOE,0.0129,0.8558
+recession,corner,no_headroom,-0.024,0.9558
+recession,corner,SOE:no_headroom,0.1492,0.1019
+covid,linear,SOE,-0.1049,0.3901
+covid,linear,SOE:HR,-0.0003,0.9638
+covid,corner,SOE,-0.1049,0.4665
+covid,corner,no_headroom,0.9263,0.2754
+covid,corner,SOE:no_headroom,-0.0404,0.8596
