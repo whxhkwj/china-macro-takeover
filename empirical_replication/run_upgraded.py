@@ -86,6 +86,7 @@ specs = {
     'linear': 'du ~ SOE * HR + log_gdp_lag + trade_lag + C(year)',
     'quadratic': 'du ~ SOE * (HR + HR2) + log_gdp_lag + trade_lag + C(year)',
     'corner': 'du ~ SOE * no_headroom_lag + log_gdp_lag + trade_lag + C(year)',
+    'corner_contemporaneous': 'du ~ SOE * no_headroom + log_gdp_lag + trade_lag + C(year)',
 }
 out = []
 models = {}

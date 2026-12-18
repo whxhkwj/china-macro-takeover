@@ -7,6 +7,9 @@ recession,quadratic,SOE:HR2,0.0002,0.0855
 recession,corner,SOE,0.0158,0.8092
 recession,corner,no_headroom_lag,0.0566,0.9193
 recession,corner,SOE:no_headroom_lag,0.1601,0.0776
+recession,corner_contemporaneous,SOE,0.0129,0.8558
+recession,corner_contemporaneous,no_headroom,-0.024,0.9558
+recession,corner_contemporaneous,SOE:no_headroom,0.1492,0.1019
 covid,linear,SOE,-0.1049,0.3901
 covid,linear,SOE:HR,-0.0003,0.9638
 covid,corner,SOE,-0.1049,0.4665
