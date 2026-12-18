@@ -33,6 +33,7 @@ SCRIPTS = [
     'ce_replication/fiscal_corner_check.py',
     'ce_replication/make_corner_relevance_figure.py',
     'empirical_replication/build_panel.py',
+    'empirical_replication/compute_debt_distribution.py',
     'empirical_replication/run_analysis.py',
     'empirical_replication/run_analysis2.py',
     'empirical_replication/run_upgraded.py',

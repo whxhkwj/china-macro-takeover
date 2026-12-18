@@ -65,6 +65,7 @@ IMF）已随包归档在 `empirical_replication/raw/`，不需要联网下载。
 ```
 cd empirical_replication
 python build_panel.py       # 生成 panel.csv
+python compute_debt_distribution.py  # 第7.3节/图6的债务分位数
 python run_analysis.py      # 基准衰退面板与 COVID 事件回归
 python run_analysis2.py     # 非高收入样本、二次项、尾部检验
 python run_upgraded.py      # 公共企业就业份额与债务头寸的升级设计

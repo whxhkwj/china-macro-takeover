@@ -1,0 +1,23 @@
+{
+  "year": 2024,
+  "sample": "World Bank non-high-income economies with IMF GGXWDG_NGDP observation",
+  "sample_size": 122,
+  "quantile_method": "Python statistics.quantiles exclusive cut points",
+  "p10": 0.2455,
+  "p25": 0.35375,
+  "median": 0.5375,
+  "p75": 0.75925,
+  "p90": 0.9757999999999999,
+  "mean": 0.5899672131147541,
+  "debt_ceiling": 0.73,
+  "count_ge_debt_ceiling": 32,
+  "share_ge_debt_ceiling": 0.26229508196721313,
+  "linear_quantiles_for_reference": {
+    "method": "numpy/pandas linear interpolation",
+    "p10": 0.24939999999999998,
+    "p25": 0.35675,
+    "median": 0.5375,
+    "p75": 0.759,
+    "p90": 0.9354000000000001
+  }
+}
