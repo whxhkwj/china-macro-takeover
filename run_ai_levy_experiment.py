@@ -8,8 +8,9 @@ Adds an optional levy on the automated share of capital income,
 which enters the general fiscal gate with the same one-period lag as tax.
 The default ai_levy=0 reproduces the published E1 main table exactly.
 
-For each fiscal setting x regime x levy rate we locate the largest g_A at
-which the path stays smooth by 20 bisection iterations on [0, 0.30].
+For each fiscal setting x regime x levy rate we first run a 31-point
+monotonicity check on [0, 0.30], then locate the largest g_A at which the
+path stays smooth by 20 bisection iterations.
 Outputs: outputs/ai_levy_critical.csv
 """
 import csv
@@ -44,7 +45,18 @@ def run(g, space, regime, levy):
     return m.simulate_china(m.ChinaParams(**kw))
 
 
+def check_monotonic(space, regime, levy):
+    grid = np.linspace(0.0, 0.30, 31)
+    flags = [run(float(g), space, regime, levy)['outcome'] == 'smooth' for g in grid]
+    transitions = sum(1 for i in range(1, len(flags)) if flags[i] != flags[i - 1])
+    if transitions != 1 or not flags[0]:
+        raise RuntimeError('non-monotonic: %s %s levy=%s flags=%s'
+                           % (space, regime, levy, flags))
+    return transitions
+
+
 def critical(space, regime, levy, iters=20):
+    check_monotonic(space, regime, levy)
     lo, hi = 0.0, 0.30
     last = None
     for _ in range(iters):

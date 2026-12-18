@@ -57,8 +57,8 @@ for reg, vals in curves.items():
     ax1.plot(gA_fine, vals, label=reg, color=colors[reg], lw=1.8)
 ax1.axhline(0.30, color='k', ls='--', lw=1)
 ax1.text(0.135, 0.31, 'consumption floor', fontsize=8)
-ax1.set_xlabel('automation speed $g_A$'); ax1.set_ylabel('minimum consumption')
-ax1.set_title('(a) Fiscal gate: min consumption vs automation speed')
+ax1.set_xlabel('displacement speed $g_A$'); ax1.set_ylabel('minimum consumption')
+ax1.set_title('(a) Fiscal gate: min consumption vs displacement speed')
 ax1.legend(frameon=False)
 
 regs = list(crit.keys())
@@ -68,7 +68,7 @@ for i, r in enumerate(regs):
     label = r'$\leq$0.005' if r in ('none', 'transfer') else '%.3f' % crit[r]
     ax2.text(i, crit[r] + 0.003, label, ha='center', fontsize=8)
 ax2.set_ylabel('critical $g_A^*$')
-ax2.set_title('(b) Critical automation speed by regime')
+ax2.set_title('(b) Critical displacement speed by regime')
 fig.tight_layout()
 fig.savefig(os.path.join(OUTPUTS, 'fig1_bifurcation.pdf'))
 fig.savefig(os.path.join(OUTPUTS, 'fig1_bifurcation.png'))
