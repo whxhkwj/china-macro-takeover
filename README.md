@@ -1,6 +1,6 @@
 # 中国版宏观接管模型（China Two-Channel Macro Takeover）
 
-P2 的完整可运行复现包。以 *Anatomy of a Smooth Transition* 为基石，
+P2 的完整可运行复现包，同时包含 Computational Economics 投稿版的 `ce_replication/` 与 `empirical_replication/` 复现代码。以 *Anatomy of a Smooth Transition* 为基石，
 构建中国版宏观接管模型：国企就业蓄水池（ES）＋以工代赈（EW），财政门受显性
 负债率、隐性软信贷、土地收入三条约束。本模型是确定性总量切换系统，参数为
 显式设定，尚未估计。
@@ -18,9 +18,6 @@ AGI 过度替代劳动、市场就业单调趋零的情景下，中国的双通�
 | `china_macro_model.py` | 核心模型；加载归档引擎，内置 parity、财政闭合与债务上限诊断 |
 | `engine/` | 自包含权威引擎副本：`double_task_sim_unified.py`、`double_task_sim_v4.py` |
 | `rerun_all.py` | 跨平台一键复跑 24 个脚本：模型基准、D1/D2/D3、E1/E2、AI 租金税、CE 重构分析、实证面板与配图，并同步论文图 |
-| `audit_p2.py` | 独立数值、会计闭合、债务上限和确定性复跑审计 |
-| `audit_minor6.py` | 六项口径修复的针对性验收：表3字段、experience路径与正文声明 |
-| `audit_submission.py` | 投稿级源文—表格—图形—引用交叉审计，当前 116 项 |
 | `run_experiments.py` | 四制度门槛、gA 网格、单因素扫描 |
 | `run_state_experiments.py` | 国企生产化、效率代价、临界 sCap 与折价扫描 |
 | `run_chi_endog_experiments.py` | 内生折价、U 型路径、softRatio 与学习/僵尸化力量 |
@@ -31,13 +28,13 @@ AGI 过度替代劳动、市场就业单调趋零的情景下，中国的双通�
 | `run_fiscal_taxbase_experiments.py` | E1 可征税资本/AGI 收益捕获侵蚀与替代融资 |
 | `run_externality_experiments.py` | E2 有符号、分国企/工赈通道的公共就业外部效应 |
 | `run_ai_levy_experiment.py` | AI 租金税门槛表（CE Table 3）与敏感性实验 |
+| `run_ration_phase2_experiments.py` | 配给通道化阶段二：覆盖率、负担、渠道拆分与参数敏感性 |
 | `ce_replication/` | CE 重构分析：E1/E2 临界速度与可行性网格、E3--E5 门敏感性、财政角点扫描与图 6 |
 | `make_figures.py` | 正文图 1–4 与专题图，输出 PDF/PNG |
 | `make_deepening_figures.py` | D1/D2 深化配图 |
 | `make_d3_figures.py` | D3 机制与蒙特卡洛配图 |
 | `make_p2_combined_figure.py` | 正文四面板组合图 |
-| `make_repro_manifest.py` | 生成代码与输出文件的 SHA-256 清单 |
-| `design_note.md`、`data_anchors.md` | 结构设计、方程、参数和数据锚定说明 |
+| `design_note.md`、`data_anchors.md`、`CALIBER_NOTE_fiscal_setting.md`、`d3_deepening_report.md` | 结构设计、方程、参数、数据锚定与财政口径说明 |
 | `outputs/` | 全部 CSV、JSON、TXT、PDF、PNG 结果与图形；本地复跑日志不入库 |
 | `requirements.txt` | 标准科学 Python 依赖：numpy、matplotlib、pandas、statsmodels |
 | `empirical_replication/` | CE 投稿的跨国实证范围检验：原始公开数据、构建面板与回归脚本、结果表 |
@@ -96,22 +93,7 @@ python labor_hoarding.py    # 劳动囤积机制检验
   `B_gov0=0.685` 已超过上限而触发债务门，尽管 `minC=0.4023` 仍高于消费地板。
   因此图题不再使用 “all smooth”，生存结论仅限可行参数范围。
 
-独立审计与确定性复跑：
-
-```
-python audit_p2.py --repeat
-python audit_minor6.py
-python audit_submission.py --paper /path/to/p2_paper
-```
-
-第二条命令另外验收表3存量/水平字段、experience 全路径与引擎逐值一致性，
-以及正文六项口径声明，结果写入 `outputs/minor6_audit.json`。独立代码包没有相邻
-论文目录时自动跳过正文检查；也可用 `python audit_minor6.py --paper /path/to/manuscript.tex`
-显式指定正文。
-
-`audit_p2.py` 复核正文门槛、边界路径、外部检验、D1/D2/D3 与 E1/E2 数字、人口与财政闭合、
-债务上限、税捕获公式、通道拆分及净就业恒等式，然后重复 D1/D2/D3/E1/E2 并比较所有数值输出文件的 SHA-256。
-结果写入 `outputs/p2_audit_checks.json`。
+复跑日志写入 `outputs/repro_logs/`，该目录已在 `.gitignore` 中排除，不入库。
 
 以下为历史分步复跑说明。需要 Python 3.11+ 及 numpy、matplotlib。
 在 Windows 上如 `python` 未指向预期环境，可使用 Python 解释器的完整路径。
