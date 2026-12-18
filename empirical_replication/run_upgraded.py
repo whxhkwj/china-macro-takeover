@@ -66,7 +66,7 @@ d = pd.DataFrame(rows)
 d = d.sort_values(['iso3', 'year'])
 d['unemp_lag'] = d.groupby('iso3')['unemp'].shift(1)
 d['du'] = d['unemp'] - d['unemp_lag']
-for c in ['soe_share', 'headroom', 'log_gdp', 'trade']:
+for c in ['soe_share', 'headroom', 'log_gdp', 'trade', 'no_headroom']:
     d[c + '_lag'] = d.groupby('iso3')[c].shift(1)
 d['headroom_lag2'] = d['headroom_lag'] ** 2
 d['growth'] = d['iso3'].map(lambda x: None)   # placeholder; growth read below
@@ -85,7 +85,7 @@ rec = d[(d['growth'] < 0) & d['du'].notna() & d['SOE'].notna()
 specs = {
     'linear': 'du ~ SOE * HR + log_gdp_lag + trade_lag + C(year)',
     'quadratic': 'du ~ SOE * (HR + HR2) + log_gdp_lag + trade_lag + C(year)',
-    'corner': 'du ~ SOE * no_headroom + log_gdp_lag + trade_lag + C(year)',
+    'corner': 'du ~ SOE * no_headroom_lag + log_gdp_lag + trade_lag + C(year)',
 }
 out = []
 models = {}
@@ -94,7 +94,7 @@ for label, f in specs.items():
                                  cov_kwds={'groups': rec['iso3']})
     models[label] = m
     for k in m.params.index:
-        if k.startswith('SOE') or k == 'no_headroom':
+        if k.startswith('SOE') or k in ('no_headroom', 'no_headroom_lag'):
             out.append({'sample': 'recession', 'spec': label, 'term': k,
                         'coef': round(m.params[k], 4), 'p': round(m.pvalues[k], 4)})
 
@@ -113,7 +113,7 @@ for label, f in {
         'corner': 'du20 ~ SOE * no_headroom + lgdp + trade'}.items():
     m = smf.ols(f, data=cov).fit()
     for k in m.params.index:
-        if k.startswith('SOE') or k == 'no_headroom':
+        if k.startswith('SOE') or k in ('no_headroom', 'no_headroom_lag'):
             out.append({'sample': 'covid', 'spec': label, 'term': k,
                         'coef': round(m.params[k], 4), 'p': round(m.pvalues[k], 4)})
 
@@ -122,4 +122,4 @@ t.to_csv(os.path.join(RES, 'upgraded_regressions.csv'), index=False)
 print(t.to_string(index=False))
 print('\nrecession events %d across %d countries; COVID n=%d'
       % (len(rec), rec['iso3'].nunique(), len(cov)))
-print('no-headroom share in recession sample: %.2f' % rec['no_headroom'].mean())
+print('no-headroom share in recession sample (t-1): %.2f' % rec['no_headroom_lag'].mean())

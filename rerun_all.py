@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""P2 全量跨平台复跑：正文基准、D1/D2/D3、E1/E2、图表与论文图片同步。
+"""全量跨平台复跑：模型基准、D1/D2/D3、E1/E2、AI 租金税、CE 重构分析、实证面板与配图。
 
 用法：python rerun_all.py
 解释器：当前运行本脚本的 Python（需 numpy、matplotlib）。
@@ -27,6 +27,16 @@ SCRIPTS = [
     'run_d3_simulations.py',
     'run_fiscal_taxbase_experiments.py',
     'run_externality_experiments.py',
+    'run_ai_levy_experiment.py',
+    'ce_replication/e1_e2_analysis.py',
+    'ce_replication/e3_e5_analysis.py',
+    'ce_replication/fiscal_corner_check.py',
+    'ce_replication/make_corner_relevance_figure.py',
+    'empirical_replication/build_panel.py',
+    'empirical_replication/run_analysis.py',
+    'empirical_replication/run_analysis2.py',
+    'empirical_replication/run_upgraded.py',
+    'empirical_replication/labor_hoarding.py',
     'make_figures.py',
     'make_deepening_figures.py',
     'make_d3_figures.py',
@@ -54,7 +64,7 @@ def main():
             [sys.executable, os.path.join(HERE, script)], cwd=HERE,
             capture_output=True, text=True, encoding='utf-8',
             errors='strict', timeout=1800)
-        stem = os.path.splitext(script)[0]
+        stem = os.path.splitext(script)[0].replace('/', '__').replace(os.sep, '__')
         with open(os.path.join(LOGDIR, stem + '.log'), 'w',
                   encoding='utf-8') as f:
             f.write(proc.stdout)

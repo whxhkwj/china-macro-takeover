@@ -1,0 +1,16 @@
+{
+  "run_time": "2026-12-18T12:11:17",
+  "code_file": "china_macro_model.py",
+  "code_sha256": "291cb62156e2414dc4f5e199df02529ea7f69f8e70fddb7f75b24c9aa2baec4c",
+  "common_settings": {
+    "tau": 0.15,
+    "chi_endog": false
+  },
+  "bisection_iters": 20,
+  "search_range": [
+    0.0,
+    0.3
+  ],
+  "e1_cells": 12,
+  "e2_cells": 77
+}

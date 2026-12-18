@@ -17,7 +17,7 @@ AGI 过度替代劳动、市场就业单调趋零的情景下，中国的双通�
 |---|---|
 | `china_macro_model.py` | 核心模型；加载归档引擎，内置 parity、财政闭合与债务上限诊断 |
 | `engine/` | 自包含权威引擎副本：`double_task_sim_unified.py`、`double_task_sim_v4.py` |
-| `rerun_all.py` | 跨平台一键复跑 14 个正文、D1/D2/D3、E1/E2 和配图脚本，并同步论文图 |
+| `rerun_all.py` | 跨平台一键复跑 24 个脚本：模型基准、D1/D2/D3、E1/E2、AI 租金税、CE 重构分析、实证面板与配图，并同步论文图 |
 | `audit_p2.py` | 独立数值、会计闭合、债务上限和确定性复跑审计 |
 | `audit_minor6.py` | 六项口径修复的针对性验收：表3字段、experience路径与正文声明 |
 | `audit_submission.py` | 投稿级源文—表格—图形—引用交叉审计，当前 116 项 |
@@ -30,6 +30,8 @@ AGI 过度替代劳动、市场就业单调趋零的情景下，中国的双通�
 | `run_d3_simulations.py` | D3 挤出、污名、净就业路径与蒙特卡洛 |
 | `run_fiscal_taxbase_experiments.py` | E1 可征税资本/AGI 收益捕获侵蚀与替代融资 |
 | `run_externality_experiments.py` | E2 有符号、分国企/工赈通道的公共就业外部效应 |
+| `run_ai_levy_experiment.py` | AI 租金税门槛表（CE Table 3）与敏感性实验 |
+| `ce_replication/` | CE 重构分析：E1/E2 临界速度与可行性网格、E3--E5 门敏感性、财政角点扫描与图 6 |
 | `make_figures.py` | 正文图 1–4 与专题图，输出 PDF/PNG |
 | `make_deepening_figures.py` | D1/D2 深化配图 |
 | `make_d3_figures.py` | D3 机制与蒙特卡洛配图 |
@@ -39,6 +41,7 @@ AGI 过度替代劳动、市场就业单调趋零的情景下，中国的双通�
 | `outputs/` | 全部 CSV、JSON、TXT、PDF、PNG 结果与图形；本地复跑日志不入库 |
 | `requirements.txt` | 标准科学 Python 依赖：numpy、matplotlib、pandas、statsmodels |
 | `empirical_replication/` | CE 投稿的跨国实证范围检验：原始公开数据、构建面板与回归脚本、结果表 |
+| `ce_replication/README.md` | CE 重构分析的复现说明与输出清单 |
 
 ## 环境与复跑
 
@@ -50,10 +53,12 @@ python -m pip install -r requirements.txt
 python rerun_all.py
 ```
 
-该驱动使用当前 Python 解释器，依次运行正文基准、外部锚定、D1/D2/D3、E1/E2、
-全部配图，并把论文使用的图片同步到 `../p2_paper/figures/`。需要 numpy 与
-matplotlib；不需要联网下载数据。第二阶段配给实验不属于本版 P2 正文，故不在
-默认管线中。
+该驱动使用当前 Python 解释器，依次运行模型基准、外部锚定、D1/D2/D3、E1/E2、
+AI 租金税、CE 重构分析（`ce_replication/`）、跨国实证复现（`empirical_replication/`）
+和全部配图，并把论文使用的旧版图片同步到 `../p2_paper/figures/`（若该目录存在）。
+需要 numpy、matplotlib、pandas 与 statsmodels；不需要联网下载数据。CE 投稿使用的
+`outputs/fig6_corner_relevance.*` 亦由重构脚本重新生成。复跑结果写入 `outputs/`、
+`ce_replication/results/` 与 `empirical_replication/results/`。
 
 ## 实证范围检验复现包（`empirical_replication/`）
 
@@ -144,8 +149,9 @@ python make_figures.py         # 配图到 outputs/
 
 方向 A（国企生产化）核心结论：国企从纯就业容器升级为有产出部门，人均产出
 锚定为市场人均产出的 0.70（TFP 折价 30%），软信贷由真实亏损驱动。临界国企
-容量政策曲线显示 gA≤.14 时无需扩容，gA 越过 .14 后所需 sCap 快速上升，
-gA 超过约 .146–.148 后即使 sCap=.50 也无法守住。生产化整体把门槛从纯容器
+容量政策曲线显示：gA≤.14 时 sCap=0 已平滑；gA=.142/.144 的最小总容量为
+.0505/.1119，仍低于基线 .12，故基线容量到 .144 仍无需扩容；首个需扩容的网格点是
+gA=.145（最小总容量 .1464，比基线高 .0264）；gA≥.148 后即使 sCap=.50 也无法守住。生产化整体把门槛从纯容器
 .1402 提升到固定折价基准 .1442，国企自融资使基准末期显性债务率约为 .015。
 
 chi_S 内生化（**simple 旧口径归档**）核心结论：折价从固定 .30 升级为学习曲线（向 .10
